@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WinZapp — Guida all'uso</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #1a1a2e;
+    --ink-light:  #3d3d5c;
+    --ink-muted:  #7a7a9a;
+    --surface:    #ffffff;
+    --surface-2:  #f4f4f8;
+    --surface-3:  #eaeaf2;
+    --accent:     #0a7d5f;
+    --accent-2:   #0f9d8a;
+    --accent-warm:#d97706;
+    --success:    #059669;
+    --danger:     #dc2626;
+    --border:     #d1d1e0;
+    --radius:     6px;
+    --sidebar-w:  260px;
+    --font-body:  Georgia, 'Times New Roman', serif;
+    --font-ui:    'Segoe UI', system-ui, sans-serif;
+    --font-code:  'Courier New', monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:       #e8e8f4; --ink-light: #b8b8d4; --ink-muted: #7a7a9a;
+      --surface:   #12121e; --surface-2: #1a1a2e; --surface-3: #22223a;
+      --accent:    #34d3a8; --accent-2:  #5eead4; --accent-warm:#fbbf24;
+      --success:   #34d399; --danger:    #f87171; --border:     #2e2e4a;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--surface);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .skip-link {
+    position: absolute; top: -100px; inset-inline-start: 1rem;
+    background: var(--accent); color: #fff;
+    padding: 8px 16px; border-radius: var(--radius);
+    font-family: var(--font-ui); font-size: 14px; z-index: 9999;
+    transition: top .2s;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    position: fixed; top: 0; inset-inline-start: 0;
+    width: var(--sidebar-w); height: 100vh;
+    background: var(--surface-2); border-inline-end: 1px solid var(--border);
+    overflow-y: auto; padding: 0 0 2rem;
+    z-index: 100; display: flex; flex-direction: column;
+  }
+
+  .sidebar-header {
+    padding: 1.25rem 1.25rem 1rem; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--surface-2); z-index: 1;
+  }
+
+  .sidebar-logo {
+    font-family: var(--font-ui); font-size: 15px; font-weight: 700;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 8px; letter-spacing: -.2px;
+  }
+  .sidebar-logo span { font-size: 20px; }
+  .sidebar-subtitle {
+    font-family: var(--font-ui); font-size: 11px; color: var(--ink-muted);
+    margin-top: 3px; letter-spacing: .4px; text-transform: uppercase;
+  }
+
+  .sidebar-search { padding: .75rem 1.25rem; border-bottom: 1px solid var(--border); }
+  .sidebar-search input {
+    width: 100%; padding: 6px 10px;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink);
+    font-family: var(--font-ui); font-size: 13px; outline: none;
+  }
+  .sidebar-search input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+
+  .nav-section { padding: .5rem 0; }
+  .nav-section-title {
+    font-family: var(--font-ui); font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; color: var(--ink-muted);
+    padding: .5rem 1.25rem .25rem;
+  }
+  .nav-link {
+    display: block; padding-block: 5px; padding-inline: 1.5rem 1.25rem;
+    font-family: var(--font-ui); font-size: 13.5px; color: var(--ink-light);
+    text-decoration: none; border-inline-start: 3px solid transparent;
+    transition: all .15s; line-height: 1.4;
+  }
+  .nav-link:hover { color: var(--accent); background: var(--surface-3); border-inline-start-color: var(--accent); }
+  .nav-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); border-inline-start-color: var(--accent); font-weight: 600; }
+
+  /* ── Main ── */
+  .main { margin-inline-start: var(--sidebar-w); flex: 1; max-width: 860px; padding: 3rem 4rem 6rem; }
+
+  .wiki-section { margin-bottom: 4rem; padding-top: 1rem; }
+  .wiki-section:not(:last-child) { border-bottom: 1px solid var(--border); padding-bottom: 3rem; }
+
+  h1 { font-family: var(--font-ui); font-size: 2rem; font-weight: 800; color: var(--ink); letter-spacing: -.5px; line-height: 1.2; margin-bottom: 1rem; }
+  h2 { font-family: var(--font-ui); font-size: 1.35rem; font-weight: 700; color: var(--ink); margin: 2rem 0 .75rem; letter-spacing: -.2px; display: flex; align-items: center; gap: .5rem; }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--border); margin-inline-start: .5rem; }
+  h3 { font-family: var(--font-ui); font-size: 1rem; font-weight: 700; color: var(--ink); margin: 1.5rem 0 .5rem; }
+
+  .lead { font-size: 1.05rem; color: var(--ink-light); margin-bottom: 1.5rem; line-height: 1.8; }
+  p { margin-bottom: 1rem; }
+
+  .callout { border-inline-start: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--surface-2)); padding: .85rem 1.25rem; border-start-end-radius: var(--radius); border-end-end-radius: var(--radius); margin: 1.25rem 0; font-family: var(--font-ui); font-size: 14px; line-height: 1.6; }
+  .callout.tip  { border-color: var(--success); background: color-mix(in srgb, var(--success) 6%, var(--surface-2)); }
+  .callout.warn { border-color: var(--accent-warm); background: color-mix(in srgb, var(--accent-warm) 6%, var(--surface-2)); }
+  .callout.info { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 6%, var(--surface-2)); }
+  .callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+  kbd { display: inline-block; background: var(--surface-3); border: 1px solid var(--border); border-radius: 4px; padding: 1px 7px; font-family: var(--font-ui); font-size: 12px; font-weight: 600; color: var(--ink); box-shadow: 0 1px 0 var(--border); white-space: nowrap; }
+
+  .btn-demo { display: inline-flex; align-items: center; gap: 5px; background: var(--accent); color: #fff; padding: 4px 12px; border-radius: var(--radius); font-family: var(--font-ui); font-size: 13px; font-weight: 600; white-space: nowrap; vertical-align: middle; }
+  .btn-demo.outline { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+
+  .steps { list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+  .steps li { display: flex; gap: 1rem; margin-bottom: .85rem; font-family: var(--font-ui); font-size: 14px; line-height: 1.6; align-items: flex-start; }
+  .step-num { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+
+  .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .col-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; font-family: var(--font-ui); font-size: 13.5px; line-height: 1.6; }
+  .col-card h4 { font-size: 13px; font-weight: 700; margin-bottom: .5rem; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+
+  .field-table { width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: 13.5px; margin: 1rem 0 1.5rem; }
+  .field-table th { text-align: start; padding: 8px 12px; background: var(--surface-3); border: 1px solid var(--border); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-muted); font-weight: 700; }
+  .field-table td { padding: 8px 12px; border: 1px solid var(--border); color: var(--ink-light); vertical-align: top; line-height: 1.5; }
+  .field-table tr:nth-child(even) td { background: var(--surface-2); }
+  .field-name { font-family: var(--font-code); font-size: 13px; color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+  [id] { scroll-margin-top: 1.5rem; }
+
+  .hero-toc { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0 2rem; font-family: var(--font-ui); font-size: 13.5px; }
+  .hero-toc-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--ink-muted); margin-bottom: .75rem; }
+  .hero-toc ol { columns: 2; gap: 1rem; padding-inline-start: 1.25rem; color: var(--ink-light); line-height: 2.2; }
+  .hero-toc a { color: var(--accent); text-decoration: none; }
+  .hero-toc a:hover { text-decoration: underline; }
+
+  .menu-toggle { display: none; position: fixed; top: 1rem; inset-inline-end: 1rem; z-index: 200; background: var(--accent); color: #fff; border: none; border-radius: var(--radius); padding: 8px 14px; font-family: var(--font-ui); font-size: 14px; font-weight: 700; cursor: pointer; }
+
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); transition: transform .25s; }
+    [dir="rtl"] .sidebar { transform: translateX(100%); }
+    .sidebar.open, [dir="rtl"] .sidebar.open { transform: translateX(0); }
+    .main { margin-inline-start: 0; padding: 2rem 1.25rem 4rem; }
+    .menu-toggle { display: block; }
+    .cols-2 { grid-template-columns: 1fr; }
+    .hero-toc ol { columns: 1; }
+  }
+
+  mark { background: color-mix(in srgb, var(--accent-warm) 30%, transparent); color: inherit; border-radius: 2px; padding: 0 2px; }
+
+  .em-breve { color: var(--ink-muted); font-family: var(--font-ui); font-style: italic; }
+
+  @media print {
+    .sidebar, .menu-toggle, .skip-link { display: none; }
+    .main { margin-inline-start: 0; padding: 1rem; }
+  }
+  code { font-family: var(--font-code); font-size: .9em; background: var(--surface-3); padding: 1px 5px; border-radius: 3px; }
+  .desde { display: inline-block; font-family: var(--font-ui); font-size: 11px; font-weight: 700; background: var(--accent-warm); color: #1a1a2e; border-radius: 10px; padding: 1px 8px; margin-inline-start: 6px; vertical-align: middle; }
+  .cobertura { font-family: var(--font-ui); font-size: 13px; color: var(--ink-muted); margin-bottom: 1rem; }
+  ul, ol { margin: 0 0 1rem; margin-inline-start: 1.5rem; } li { margin-bottom: .4rem; }
+  .steps { margin-inline-start: 0; }
+  /* Keys, paths and code read left to right inside right-to-left text. */
+  [dir="rtl"] code, [dir="rtl"] kbd { direction: ltr; unicode-bidi: isolate; }
+  [dir="rtl"] .field-name { unicode-bidi: plaintext; text-align: right; }
+  /* Georgia has no Arabic letters, and spacing breaks the joins between them. */
+  :root:lang(ar) { --font-body: 'Segoe UI', Tahoma, sans-serif; }
+  html:lang(ar) body * { letter-spacing: normal; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#conteudo">Vai al contenuto</a>
+<button class="menu-toggle" aria-label="Apri il menu" aria-expanded="false" id="menuToggle">☰ Menu</button>
+
+<nav class="sidebar" id="sidebar" aria-label="Navigazione della guida">
+  <div class="sidebar-header">
+    <a href="#topo" class="sidebar-logo"><span>💬</span> WinZapp</a>
+    <div class="sidebar-subtitle">Guida all'uso</div>
+  </div>
+  <div class="sidebar-search">
+    <input type="search" id="searchInput" placeholder="Cerca nella guida…" aria-label="Cerca nella guida" autocomplete="off">
+  </div>
+  <div class="nav-section">
+    <a href="#primi-passi" class="nav-link">1. Primi passi</a>
+    <a href="#navigazione" class="nav-link">2. Navigazione principale</a>
+    <a href="#chat" class="nav-link">3. Elenco delle chat</a>
+    <a href="#dentro-la-chat" class="nav-link">4. Dentro una chat</a>
+    <a href="#allegati-media" class="nav-link">5. Allegati e contenuti multimediali</a>
+    <a href="#voce-audio" class="nav-link">6. Messaggi vocali e audio</a>
+    <a href="#trascrizione-ia" class="nav-link">7. Trascrizione e descrizione</a>
+    <a href="#stato" class="nav-link">8. Stato</a>
+    <a href="#chiamate" class="nav-link">9. Chiamate</a>
+    <a href="#gruppi-community" class="nav-link">10. Gruppi e community</a>
+    <a href="#chat-bloccate" class="nav-link">11. Chat bloccate</a>
+    <a href="#aziende" class="nav-link">12. Aziende: catalogo e ordini</a>
+    <a href="#account" class="nav-link">13. Account, area di notifica e sincronizzazione</a>
+    <a href="#impostazioni" class="nav-link">14. Impostazioni</a>
+    <a href="#privacy" class="nav-link">15. Impostazioni di WhatsApp</a>
+    <a href="#backup-registri" class="nav-link">16. Backup e registri</a>
+    <a href="#mac" class="nav-link">17. WinZapp su Mac</a>
+    <a href="#archiviazione" class="nav-link">18. Gestione archiviazione</a>
+    <a href="#scorciatoie" class="nav-link">19. Scorciatoie da tastiera</a>
+    <a href="#risoluzione-problemi" class="nav-link">20. Risoluzione dei problemi</a>
+    <a href="#registro" class="nav-link">21. Registro degli aggiornamenti della guida</a>
+  </div>
+</nav>
+
+<main class="main" id="conteudo" tabindex="-1">
+
+  <div id="topo" class="wiki-section">
+    <h1>WinZapp</h1>
+    <p class="lead">Guida all'uso di WinZapp, il client WhatsApp accessibile per Windows. Sfoglia l'indice a sinistra o usa la ricerca per trovare qualsiasi argomento.</p>
+    <p class="cobertura">Questa guida copre WinZapp fino alla versione alpha 2.1.0.4397 (14/10/2026). Le funzioni aggiunte in seguito non sono ancora incluse.</p>
+    <div class="hero-toc" role="navigation" aria-label="Indice della guida">
+      <div class="hero-toc-title">📋 In questa guida</div>
+      <ol>
+        <li><a href="#primi-passi">Primi passi</a></li>
+        <li><a href="#navigazione">Navigazione principale</a></li>
+        <li><a href="#chat">Elenco delle chat</a></li>
+        <li><a href="#dentro-la-chat">Dentro una chat</a></li>
+        <li><a href="#allegati-media">Allegati e contenuti multimediali</a></li>
+        <li><a href="#voce-audio">Messaggi vocali e audio</a></li>
+        <li><a href="#trascrizione-ia">Trascrizione e descrizione</a></li>
+        <li><a href="#stato">Stato</a></li>
+        <li><a href="#chiamate">Chiamate</a></li>
+        <li><a href="#gruppi-community">Gruppi e community</a></li>
+        <li><a href="#chat-bloccate">Chat bloccate</a></li>
+        <li><a href="#aziende">Aziende: catalogo e ordini</a></li>
+        <li><a href="#account">Account, area di notifica e sincronizzazione</a></li>
+        <li><a href="#impostazioni">Impostazioni</a></li>
+        <li><a href="#privacy">Impostazioni di WhatsApp</a></li>
+        <li><a href="#backup-registri">Backup e registri</a></li>
+        <li><a href="#mac">WinZapp su Mac</a></li>
+        <li><a href="#archiviazione">Gestione archiviazione</a></li>
+        <li><a href="#scorciatoie">Scorciatoie da tastiera</a></li>
+        <li><a href="#risoluzione-problemi">Risoluzione dei problemi</a></li>
+        <li><a href="#registro">Registro degli aggiornamenti della guida</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <section id="primi-passi" class="wiki-section" aria-labelledby="h-primi-passi">
+    <h2 id="h-primi-passi">🔌 1. Primi passi</h2>
+<p class="lead">WinZapp è un client WhatsApp per Windows progettato per chi usa uno screen reader (NVDA, JAWS o Assistente vocale). Funziona come WhatsApp Web: il telefono resta il dispositivo principale e WinZapp si aggiunge come dispositivo collegato.</p>
+
+<h3>Installazione</h3>
+<p>Scarica sempre dalla pagina delle release del repository ufficiale (<code>github.com/gabrielhhaber/WinZapp_Python/releases</code>). Le copie presenti su altri siti non provengono dal progetto. Ogni release contiene questi file:</p>
+<table class="field-table">
+  <tr><th>File</th><th>A cosa serve</th></tr>
+  <tr><td class="field-name">WinZappInstaller.exe</td><td>Il programma di installazione. È la scelta giusta per la maggior parte delle persone. Installa in <code>%LOCALAPPDATA%\WinZapp</code> (senza bisogno dei diritti di amministratore), può creare collegamenti sul desktop e nel menu Start e registra un programma di disinstallazione in Impostazioni di Windows &gt; App.</td></tr>
+  <tr><td class="field-name">WinZapp.zip</td><td>Lo stesso programma in versione portatile. Estrailo in una cartella su un disco locale ed esegui <code>WinZapp.exe</code>.</td></tr>
+  <tr><td class="field-name">SHA256SUMS.txt</td><td>Checksum per verificare il download.</td></tr>
+</table>
+<div class="callout warn">
+  <div class="callout-title">⚠️ Disco locale</div>
+  WinZapp non funziona da una cartella di rete (come <code>\\server\cartella</code> o la cartella Download di una macchina virtuale). Se succede, ti avvisa e spiega cosa fare: installare con WinZappInstaller o spostare la cartella su un disco del tuo computer.
+</div>
+<p>Requisiti: Windows 10 o 11 a 64 bit, una connessione a Internet e un account WhatsApp sul telefono.</p>
+
+<h3>Stabile o alpha</h3>
+<ul>
+  <li><strong>Stabile:</strong> realizzata manualmente ed è quella consigliata. È contrassegnata come "Latest" nella pagina delle release.</li>
+  <li><strong>Alpha:</strong> contrassegnata come "Pre-release". Viene compilata automaticamente a ogni modifica sul ramo principale, senza lunghi test, quindi può presentare difetti. Il numero termina con "alpha" (ad esempio <code>2.1.0.4397alpha</code>; le ultime cifre contano le modifiche apportate al progetto).</li>
+</ul>
+<p>Per impostazione predefinita ricevi solo le versioni stabili. Per ricevere anche le alpha, seleziona "Controlla aggiornamenti alpha (instabili)" in Impostazioni &gt; Generale.</p>
+
+<h3>Primo avvio</h3>
+<p>La prima volta, WinZapp scarica e configura automaticamente i componenti che comunicano con WhatsApp Web (il server WPPConnect e un browser Chromium interno). Richiede Internet e mostra una finestra di avanzamento intitolata "Avvio di WPPConnect in corso, attendere...". Negli avvii successivi, con l'account già collegato, la finestra principale e le chat compaiono subito e WhatsApp si connette in background. I messaggi inviati nel frattempo restano in attesa e partono appena la connessione è pronta. Il titolo della finestra mostra "avvio di WPPConnect in corso..." finché non è tutto pronto.</p>
+
+<h3>Collega il tuo account</h3>
+<p>La schermata di connessione offre due modi per effettuare l'abbinamento:</p>
+<ol class="steps">
+  <li><span class="step-num">1</span><div><strong>Numero di telefono:</strong> se non hai ancora effettuato l'abbinamento, l'elenco "Motore di connessione" prima del paese ti permette di scegliere tra Neonize e WPPConnect (alternativo) senza aprire le Impostazioni; quando scegli, WinZapp chiede conferma e si riavvia con il motore selezionato. Scegli il paese (l'elenco è in ordine alfabetico, usa il paese e la lingua di Windows e accetta la digitazione di più lettere per cercare), inserisci il numero e prosegui. WinZapp mostra un codice. Sul telefono, apri WhatsApp, vai su Dispositivi collegati &gt; Collega un dispositivo e scegli di collegare tramite numero di telefono.</div></li>
+  <li><span class="step-num">2</span><div><strong>Codice QR:</strong> scansiona il codice sullo schermo con WhatsApp sul telefono, in Dispositivi collegati.</div></li>
+</ol>
+<p>WinZapp annuncia quando il codice è in fase di generazione, quando compare effettivamente, quando scade e quando non è stato possibile generarlo. Se WhatsApp rifiuta il codice, il messaggio ne spiega il motivo.</p>
+<div class="callout tip">
+  <div class="callout-title">💡 Collegare un numero diverso</div>
+  Chiudere o annullare la schermata di abbinamento non elimina le chat. La cronologia viene cancellata solo quando viene effettivamente collegato un numero di telefono diverso, e in quel caso WinZapp ti avvisa.
+</div>
+
+<h3>Dove risiedono i tuoi dati</h3>
+<p>Tutto si trova nella cartella <code>data</code> accanto al programma: account, cronologia dei messaggi, file multimediali scaricati e registri. Con il programma di installazione, il percorso è <code>%LOCALAPPDATA%\WinZapp\data</code>. Fai il backup di quella cartella se vuoi portare la tua cronologia su un altro computer. Il contenuto dei messaggi e il token di sessione sono salvati in forma crittografata.</p>
+
+<h3>Aggiornamenti</h3>
+<p>WinZapp cerca autonomamente nuove versioni e propone di scaricarle e installarle. Per controllare subito, usa Guida &gt; Controlla aggiornamenti (se il server degli aggiornamenti non è raggiungibile, te lo comunica). Alcune informazioni utili:</p>
+<ul>
+  <li>Con "Scarica aggiornamenti e download delle trascrizioni in background, senza la finestra di avanzamento" (Impostazioni &gt; Generale), continui a usare il programma connesso mentre l'aggiornamento viene scaricato; solo quando è pronto WinZapp avvisa che sta per installarlo. Se sei in chiamata, l'avviso attende che termini.</li>
+  <li>Guida &gt; Installa l'aggiornamento scaricato installa subito un aggiornamento già scaricato, sia quello lasciato per dopo sia quello trattenuto dall'opzione di installazione all'uscita. Installato così, WinZapp si riavvia alla fine; uscire continua a installare senza riavviare.</li>
+  <li>Annullare la finestra di avanzamento prima che inizi l'installazione interrompe l'aggiornamento in sicurezza.</li>
+  <li>Il pacchetto scaricato viene conservato in attesa dell'installazione. Una volta che WinZapp si chiude, attendi che il programma di installazione termini prima di riaprirlo. Se l'installazione non termina, il raggiungimento del limite di attesa non riapre automaticamente WinZapp. Una copia incompleta è un errore; un aggiornamento riuscito in seguito cancella il precedente avviso di errore. Se la copia non riesce o il completamento non può essere confermato, WinZapp resta chiuso e apre le istruzioni di ripristino nel Blocco note. Attendi che il programma di installazione finisca prima di riparare. Fai il backup della cartella <code>data</code> esistente, ripara i file del programma usando il programma di installazione ufficiale o lo ZIP e mantieni la cartella <code>data</code>. La nota indica la cartella di installazione e il percorso del registro di aggiornamento.</li>
+  <li>Con più account aperti, l'aggiornamento apre una singola finestra e chiude gli altri account prima di installare.</li>
+  <li>Guida &gt; Forza reinstallazione di WPPConnect e Forza reinstallazione da file ZIP sono disponibili quando qualcosa nel server locale non funziona correttamente.</li>
+  <li>Guida &gt; Novità mostra cosa è cambiato in ciascuna versione, mentre Guida &gt; "Novità dall'ultima volta che hai guardato..." riassume solo ciò che è nuovo per te, con frasi semplici. Il pulsante "Novità?" nella finestra di aggiornamento mostra cosa cambia nella versione offerta; su una alpha, elenca anche le modifiche di ciascuna alpha dalla tua versione.</li>
+</ul>
+
+<h3>Verifica del download</h3>
+<p>Ogni release ha un file <code>SHA256SUMS.txt</code>. Per verificarlo nel Prompt dei comandi (CMD):</p>
+<p><code>certutil -hashfile WinZappInstaller.exe SHA256</code></p>
+<p>Il valore deve corrispondere a quello sulla riga del file. Se differisce, elimina il file e scaricalo di nuovo. Il sistema di aggiornamento di WinZapp controlla anche il checksum (e, nelle versioni più recenti, la firma) prima di installare.</p>
+
+<p>Sul motore Neonize, la finestra di connessione chiede quanta cronologia importare al momento del collegamento: solo i messaggi recenti, 30 giorni, 6 mesi, 1 anno, tutta la cronologia o un periodo personalizzato (giorni, mesi o anni, digitati nel campo che compare sotto). Il telefono invia la cronologia una sola volta, al momento del collegamento; i messaggi più vecchi di circa un anno arrivano solo in questo modo. Cambiare la scelta con il codice QR sullo schermo genera un nuovo codice QR che la porta con sé.</p>
+
+<h3>Suoni da installare</h3>
+<p>Programma di installazione: un nuovo gruppo "Suoni da installare" permette di scegliere tra "Tutti i suoni di WinZapp" (predefinito) e "Solo i suoni originali di WhatsApp". Con la seconda opzione gli altri suoni non restano nell'installazione e gli aggiornamenti continuano a lasciarli fuori.</p>
+<p>Aggiornamento: la finestra di aggiornamento ha il pulsante "Altre impostazioni" (Alt+A), dopo "Sì", "No" e "Novità?". Apre una finestra con "Tutti i suoni di WinZapp" e "Solo i suoni originali di WhatsApp", con la scelta attuale indicata, e i pulsanti "OK" e "Annulla". La scelta vale quando l'aggiornamento viene installato: con i soli suoni originali i suoni extra di WinZapp vengono rimossi; scegliendo di nuovo tutti, tornano con l'aggiornamento. I pacchetti di suoni importati, i tuoi file audio e le tue preferenze non cambiano.</p>
+
+<h3>Versione portatile con un account già installato</h3>
+<p>Versione portatile: al primo avvio, quando il WinZapp installato sul computer ha account collegati, WinZapp chiede se vuoi usarne una copia invece di collegare un altro dispositivo. L'installazione viene solo letta; se è in esecuzione, WinZapp ti chiede di chiuderla e scegliere Riprova, e se la copia fallisce non cambia nulla e viene collegato un nuovo dispositivo.</p>
+
+  </section>
+
+  <section id="navigazione" class="wiki-section" aria-labelledby="h-navigazione">
+    <h2 id="h-navigazione">🧭 2. Navigazione principale</h2>
+<p class="lead">La finestra principale è suddivisa in pannelli. Puoi raggiungere ognuno di essi da qualsiasi punto della finestra con Alt+numero.</p>
+
+<table class="field-table">
+  <tr><th>Scorciatoia</th><th>Pannello</th></tr>
+  <tr><td class="field-name">Alt+1</td><td>Chat (l'elenco principale)</td></tr>
+  <tr><td class="field-name">Alt+2</td><td>Ultimo messaggio della chat aperta</td></tr>
+  <tr><td class="field-name">Alt+3</td><td>Messaggi non letti della chat aperta</td></tr>
+  <tr><td class="field-name">Alt+4</td><td>Chat archiviate</td></tr>
+  <tr><td class="field-name">Alt+5</td><td>Stato</td></tr>
+  <tr><td class="field-name">Alt+6</td><td>Chiamate</td></tr>
+  <tr><td class="field-name">Alt+7</td><td>Chat bloccate</td></tr>
+  <tr><td class="field-name">Alt+8</td><td>Community</td></tr>
+  <tr><td class="field-name">Alt+M</td><td>Messaggi: torna all'elenco dei messaggi della chat aperta</td></tr>
+  <tr><td class="field-name">Alt+N</td><td>Porta il focus sul menu di navigazione principale (la lettera deriva dall'etichetta nella lingua del programma)</td></tr>
+  <tr><td class="field-name">F1</td><td>Mostra tutte le scorciatoie da tastiera</td></tr>
+  <tr><td class="field-name">Ctrl+,</td><td>Impostazioni</td></tr>
+</table>
+<p>I pannelli si trovano anche in un elenco di navigazione (Alt+N ti porta lì), nello stesso ordine: Community viene dopo Chiamate <span class="desde">alpha 4397</span>, con Alt+8 nel nome della voce, e puoi raggiungerlo scorrendo verso il basso nell'elenco.</p>
+<p>Se nessuna chat è aperta, Alt+2, Alt+3 e Ctrl+W dicono "Nessuna chat aperta"; in una chat vuota, Alt+2 dice "Questa chat è vuota".</p>
+
+<h3>La chat aperta resta "dietro" i pannelli</h3>
+<p>Quando cambi pannello (Stato, Chiamate, archiviate...), la chat aperta resta aperta, solo nascosta. Finché è nascosta, i suoi nuovi messaggi vengono annunciati come provenienti da un'altra chat e non vengono segnati come letti, e gli avvisi di "sta scrivendo" non vengono pronunciati. Torna ad essa con Alt+M, Alt+2 o Alt+3, oppure riaprendola.</p>
+
+<h3>I menu</h3>
+<table class="field-table">
+  <tr><th>Menu</th><th>Cosa contiene</th></tr>
+  <tr><td class="field-name">File</td><td>Impostazioni, Impostazioni di WhatsApp (privacy e profilo), Esporta e Importa impostazioni, Segna tutte le chat come lette, Disconnetti, Esci.</td></tr>
+  <tr><td class="field-name">Sincronizza</td><td>Risincronizza tutte le chat (F5), Risincronizza questa chat (Shift+F5), Scarica file multimediali, Modalità offline.</td></tr>
+  <tr><td class="field-name">Account</td><td>Cambia account (Ctrl+Alt+da 1 a 9) e Chiudi account corrente (Ctrl+F4). Vedi la sezione Account.</td></tr>
+  <tr><td class="field-name">Guida</td><td>Scorciatoie da tastiera, Novità, Controlla aggiornamenti, Forza reinstallazione di WPPConnect e da ZIP, Informazioni sul programma.</td></tr>
+</table>
+
+<h3>Area di notifica e scorciatoia globale</h3>
+<p>WinZapp può restare nell'area di notifica e avviarsi con Windows. È disponibile una scorciatoia globale (configurabile in Impostazioni &gt; Interfaccia &gt; Scorciatoie da tastiera) che porta la finestra in primo piano da qualsiasi programma; quando WinZapp è già in primo piano, la stessa scorciatoia la nasconde nell'area di notifica. All'avvio con Windows, compare nell'area di notifica solo quando la connessione è pronta.</p>
+
+<h3>Annunci vocali</h3>
+<p>Tutto ciò che WinZapp dice passa tramite il tuo screen reader (oppure tramite la voce SAPI di Windows, se attivi quell'opzione in Impostazioni &gt; Accessibilità e non c'è uno screen reader attivo). In Impostazioni &gt; Accessibilità &gt; Contenuto parlato scegli cosa viene annunciato.</p>
+
+<h3>Pannello Contatti</h3>
+<p>Contatti: l'elenco di navigazione ottiene "Contatti" dopo Canali, senza scorciatoia Alt+numero. Mostra i contatti salvati, una riga per persona con nome e numero; un contatto conservato con due indirizzi (il numero e l'ID del dispositivo collegato, oppure un numero brasiliano con e senza la nona cifra) è una sola riga. "Cerca contatti" filtra per nome o numero. I pulsanti e il menu contestuale (tasto Applicazione o Shift+F10) aprono la conversazione, avviano una chiamata vocale o una videochiamata, mostrano i "Dettagli del contatto", eliminano il contatto o lo bloccano e sbloccano; "Nuovo contatto" ne aggiunge uno. "Invio su un contatto" sceglie cosa fa Invio: aprire la conversazione, chiamare, videochiamare o mostrare i dettagli.</p>
+
+  </section>
+
+  <section id="chat" class="wiki-section" aria-labelledby="h-chat">
+    <h2 id="h-chat">💬 3. Elenco delle chat</h2>
+<p class="lead">L'elenco delle chat (Alt+1) mostra i nomi di persone e gruppi, mai codici interni. Ogni riga legge il nome, l'ultimo messaggio e lo stato (non letta, fissata, silenziata...).</p>
+<p>Le modifiche fatte sul telefono o su un altro dispositivo arrivano a WinZapp appena WhatsApp le segnala, con WPPConnect e Neonize: silenziare, archiviare e fissare le chat, aggiungerle alle liste o toglierle, il timer dei messaggi effimeri, contatti salvati, rinominati o rimossi, nomi pubblici, foto profilo e contatti bloccati. Una chat eliminata su un altro dispositivo viene rimossa anche da WinZapp, a meno che abbia messaggi più recenti dell’eliminazione; se è aperta, WinZapp la chiude e ne spiega il motivo.</p>
+<p>Con Neonize, una chat viene segnata come letta solo quando la apri o la segni come letta, e risulta letta anche sul telefono e su WhatsApp Web.</p>
+<p>Con Neonize, quando raggiungi l'inizio di ciò che WinZapp conserva di una chat, chiede al telefono i messaggi più vecchi, come fa WhatsApp Web; arrivano in pochi istanti, con il telefono connesso.</p>
+
+<h3>Filtri e liste</h3>
+<ul>
+  <li><strong>Filtri:</strong> Tutte, Non lette, Gruppi e Individuali, come pulsanti di opzione. Alt+Shift+F ti porta ad essi; Alt+Shift+A, Alt+Shift+U, Alt+Shift+G e Alt+Shift+I selezionano Tutte, Non lette, Gruppi e Individuali direttamente dall'elenco. Quando il filtro, un elenco di WhatsApp o la ricerca non trovano nessuna chat, l'elenco mostra una riga che lo dice, per esempio "Nessuna chat non letta.".</li>
+  <li><strong>Liste di WhatsApp:</strong> le tue liste personalizzate compaiono prima dei filtri. Puoi aggiornarle, filtrare in base ad esse, creare o rinominare una lista e aggiungere o rimuovere chat in "Gestisci liste di WhatsApp". La modifica dipende dal supporto del tuo account; quando non è possibile, il gestore ne spiega il motivo. Le chat bloccate o non disponibili in locale non compaiono nella selezione e gli altri membri della lista vengono conservati.</li>
+  <li><strong>Ricerca:</strong> Ctrl+F porta al campo di ricerca; la freccia giù va al primo risultato. In Impostazioni &gt; Interfaccia &gt; Chat, "Mantieni la ricerca delle chat quando apri una chat" fa sì che Esc riporti il focus su quella chat nei risultati anziché tornare all'elenco completo.</li>
+</ul>
+
+<h3>Aprire una chat</h3>
+<p>Enter apre la chat selezionata. Dove va il focus si sceglie in Impostazioni &gt; Interfaccia &gt; Chat: il campo del messaggio, oppure l'elenco dei messaggi sul separatore dei non letti o sull'ultimo messaggio. Esc o Ctrl+W chiude la chat. Su quale messaggio si posiziona l'elenco lo sceglie "Posizione evidenziata automaticamente nell'elenco dei messaggi", nella stessa pagina: "Separatore dei non letti o ultimo messaggio" va ai messaggi nuovi, o alla fine della chat se non ce ne sono; "Continua da dove eri rimasto (ultimo messaggio evidenziato)" torna al messaggio su cui eri, anche dopo essere passato a un'altra chat e dopo l'arrivo di
