@@ -59,6 +59,7 @@ Where to look (and where new code goes):
     group_invitation_links  invitation, chat and call links handed over by Windows, whatsapp: association
     status_transcription    saved transcriptions of statuses, their media and automatic runs
     calls               voice/video calls, call bar, call-log watcher
+    call_captions       live captions of a call (ACC-04): command, window, engine glue
     call_participants   explicit connected-participant views for active/joinable calls
     call_links          call links: create, join (also from a message or Windows), the link call's waiting room
     call_hotkeys        answer/decline a ringing call from any window (global keys, only while it rings)
@@ -67,6 +68,7 @@ Where to look (and where new code goes):
     phone_chat_lock     chats locked with WhatsApp Chat Lock on the phone
     quick_audio_devices Ctrl+Alt+Shift+H/G quick output/recording device switch
     quick_chats         account-local numbered chat shortcuts
+    font_scale          Settings > Interface > Font size and Ctrl+=/Ctrl+-/Ctrl+Shift+Z (low vision)
     message_ack         live delivered/read/played times of our own sent messages
     whatsapp_privacy    the paired account's privacy and Status audience (File > WhatsApp settings)
     whatsapp_profile    the paired account's display name, About text and photo (File > WhatsApp settings)
@@ -76,6 +78,7 @@ Where to look (and where new code goes):
     message_rules       unread/history-gap/countable-message rules
     backlog_flood       old messages still arriving after the sync: status, chat list held still
     history_boundary    older history that is only on the phone (API verdict, probe)
+    account_merge_ui    merging the messages of another copy of the account (#984)
     history_transfer    spoken progress of the phone's history transfer (Neonize)
     identity_rules      linked phone number, group participant identity
     runtime_setup       legacy API state, npm health marker, restore choice

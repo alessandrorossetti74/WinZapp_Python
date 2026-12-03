@@ -14,10 +14,33 @@ import time
 import wx
 from main_window.typing_feedback import stop_typing_sound
 from core.api_client import api_post
+from core.away_mode import away_enabled, away_from_computer, away_minutes, stay_online_enabled
+from core.system_idle import system_idle_seconds
 from core.online_presence_diagnostics import PresenceDiagnostics, diagnostic_headers, record_write
 from main_window.presence_visibility import refresh_missing_presence
 if sys.platform == "win32":
     from core.tray_manager import TrayIcon
+
+
+def clear_open_conversation_toast(window) -> None:
+    """Take the open conversation's toast out of the notification area.
+
+    A message that arrives while the window is in the background, in the chat
+    that is already open, shows a toast; coming back to the window never opens
+    that chat again, so nothing removed it (issue #921). Only the banner goes:
+    nothing is marked as read here.
+    """
+    try:
+        from core.conversation_view import conversation_in_view
+        panel = getattr(window, "conversations_panel", None)
+        manager = getattr(window, "notification_manager", None)
+        if manager is None or not conversation_in_view(panel):
+            return
+        jid = (panel.conversation or {}).get("remoteJid", "")
+        if jid:
+            manager.clear_for_chat(jid)
+    except Exception:
+        logging.exception("[notify] clearing the open chat's toast failed")
 
 
 def _arm_hard_exit(seconds: float, reason: str, audit=None) -> threading.Timer:
@@ -124,6 +147,7 @@ class WindowLifecycleMixin:
         """Actually send the presence update after `_on_window_activate`'s debounce settles."""
         if active:
             self._last_activation_time = time.time()
+            clear_open_conversation_toast(self)
             getattr(self, "_away_interaction", lambda: None)()  # coming back to the window is being present
             # The Accounts menu is built once at startup from a registry
             # snapshot and shows only 'paired' accounts. If another account's
@@ -157,6 +181,15 @@ class WindowLifecycleMixin:
             self._online_presence_diagnostics = PresenceDiagnostics()
         inspect_window = (connected and not getattr(self, "background_mode", False)
                           and not getattr(self, "_window_hidden", False))
+        ui_settings = (getattr(self, "settings", None) or {}).get("user_interface", {})
+        stay_online = stay_online_enabled(ui_settings)
+        away = getattr(self, "is_user_away", lambda: False)()
+        if stay_online:
+            away = away_from_computer(
+                enabled=away_enabled(ui_settings), minutes=away_minutes(ui_settings),
+                busy=self._away_busy() if hasattr(self, "_away_busy") else False,
+                idle_seconds=system_idle_seconds(), winzapp_away=away,
+            )
         decision = self._online_presence_diagnostics.decide(
             connected=bool(connected), token=bool(getattr(self, "token", None)),
             shutdown=bool(getattr(self, "_shutting_down", False)),
@@ -165,7 +198,7 @@ class WindowLifecycleMixin:
             shown=bool(self.IsShown()) if inspect_window else None,
             iconized=bool(self.IsIconized()) if inspect_window else None,
             active=bool(self.IsActive()) if inspect_window else None,
-            away=getattr(self, "is_user_away", lambda: False)(),
+            away=away, stay_online=stay_online,
         )
         if not connected:
             self._presence_timer.Stop()
@@ -674,6 +707,12 @@ class WindowLifecycleMixin:
                 logging.warning("[shutdown] stopping the noise reducer failed", exc_info=True)
             self._stop_wpp_server()
             self._flush_pending_debounced_saves()
+            flush_drafts = getattr(cp, "flush_message_drafts", None)
+            if callable(flush_drafts):
+                try:
+                    flush_drafts()
+                except Exception as exc:
+                    logging.warning("[shutdown] saving drafts failed: %s", type(exc).__name__)
             if hasattr(self, "db") and self.db is not None:
                 try:
                     self.db.close()

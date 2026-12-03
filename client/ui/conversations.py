@@ -161,6 +161,8 @@ from ui.conversation_panel.forwarding import ForwardingMixin
 from ui.conversation_panel.message_actions import MessageActionsMixin
 from ui.conversation_panel.message_stars import StarActionsMixin
 from ui.conversation_panel.message_accels import MessageAccelsMixin
+from ui.conversation_panel.semantic_jump import SemanticJumpMixin
+from ui.conversation_panel.dictation import DictationMixin
 from ui.conversation_panel.bookmarks import BookmarksMixin
 from ui.conversation_panel.reading_position import ReadingPositionMixin
 from ui.conversation_panel.message_search import MessageSearchMixin
@@ -183,12 +185,15 @@ from ui.conversation_panel.transcription_delete import TranscriptionDeleteMixin
 from ui.conversation_panel.message_data import MessageDataMixin
 from ui.conversation_panel.panel_visibility import ConversationPanelVisibilityMixin
 from ui.conversation_panel.ai_actions import AIActionsMixin
+from ui.conversation_panel.ai_full_video import AIFullVideoMixin
 from ui.conversation_panel.translation_actions import TranslationActionsMixin
+from ui.conversation_panel.voice_translation import VoiceTranslationMixin
 from ui.conversation_panel.translation_backlog import TranslationBacklogMixin
 from ui.conversation_panel.translation_to_end import TranslationToEndMixin
 from ui.conversation_panel.summary_actions import SummaryActionsMixin
 from ui.conversation_panel.summary_voice import SummaryVoiceMixin
 from ui.conversation_panel.summary_voice_choice import SummaryVoiceChoiceMixin
+from ui.conversation_panel.summary_visual import SummaryVisualMixin
 from ui.conversation_panel.summary_voice_online import SummaryVoiceOnlineMixin
 from ui.conversation_panel.ai_writing import AIWritingMixin
 
@@ -226,6 +231,8 @@ class ConversationsPanel(
     MessageActionsMixin,
     StarActionsMixin,
     MessageAccelsMixin,
+    SemanticJumpMixin,
+    DictationMixin,
     BookmarksMixin,
     ReadingPositionMixin,
     MessageSearchMixin,
@@ -246,13 +253,16 @@ class ConversationsPanel(
     BulkTranscriptionMixin,
     TranscriptionDeleteMixin,
     AIActionsMixin,
+    AIFullVideoMixin,
     TranslationActionsMixin,
+    VoiceTranslationMixin,
     TranslationBacklogMixin,
     TranslationToEndMixin,
     SummaryActionsMixin,
     SummaryVoiceMixin,
     SummaryVoiceChoiceMixin,
     SummaryVoiceOnlineMixin,
+    SummaryVisualMixin,
     AIWritingMixin,
     MessageDataMixin,
     wx.Panel,
@@ -1194,7 +1204,7 @@ class ConversationsPanel(
             self._messages_list_accessibles[mode] = accessible
         control.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.on_message_activated)
         control.Bind(wx.EVT_LIST_ITEM_SELECTED, self.on_message_selected)
-        control.Bind(wx.EVT_LIST_ITEM_FOCUSED, self._on_message_focused)
+        control.Bind(wx.EVT_LIST_ITEM_FOCUSED, self._on_message_focused_timed)
         control.Bind(wx.EVT_CONTEXT_MENU, self.on_messages_context_menu)
         control.Bind(wx.EVT_KEY_DOWN, self._on_messages_list_key_down)
         if isinstance(control, CompatListBoxMessagesCtrl):

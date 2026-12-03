@@ -9,6 +9,7 @@ from ui.shortcut_bindings import command_key_event
 import os
 import pyperclip
 import wx
+from core.menu_binds import releases_menu_binds
 import wx.adv
 from core.call_links import parse_call_link
 from core.group_invitation_link import invitation_code
@@ -44,7 +45,8 @@ class LinksMixin:
         two-or-more links list. Both belong to the quoted message's own row.
         """
         return self._extract_links(
-            self._render_message_line(msg, include_quoted_preview=False)
+            self._render_message_line(
+                msg, include_quoted_preview=False, standalone=True)
         )
 
     def _update_links_panel(self, links: list):
@@ -181,6 +183,7 @@ class LinksMixin:
             return
         self.main_window.output(i18n.t("link_copied").format(url=url))
 
+    @releases_menu_binds
     def _on_link_context_menu(self, event):
         """The context menu of a focused link: open it, or copy it.
 

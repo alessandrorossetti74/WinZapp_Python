@@ -382,6 +382,11 @@ class SettingsMixin:
             return
 
         try:
+            # A copied account shares the Run value with the copy it came
+            # from; syncing here would remove or take over the other's entry.
+            from core.account_merge import origin
+            if origin(data_path())[0]:
+                return
             from autostart import is_autostart_enabled, enable_autostart, disable_autostart
             setting_enabled = self.settings.get("general", {}).get("autostart", False)
             registry_enabled = is_autostart_enabled()
@@ -1470,6 +1475,7 @@ class SettingsMixin:
         _step("global hotkey", _apply_hotkey)
         from ui.shortcut_bindings import refresh_shortcuts
         _step("keyboard shortcuts", lambda: refresh_shortcuts(self))
+        _step("font size", self.apply_font_scale)
 
         def _apply_calls():
             if not self.settings.get("calls", {}).get("alerts_enabled", True):

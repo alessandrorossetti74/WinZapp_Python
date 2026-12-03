@@ -481,19 +481,26 @@ class Session(chat_aliases.ChatAlias, chat_timers.ChatTimers, read_receipts.Read
                          edit_timestamp=getattr(response, "Timestamp", None), **fields)
         return True
 
-    def message_to_forward(self, serial, keep_voice=False, keep_preview=False):
+    def message_to_forward(self, serial, keep_voice=False, keep_preview=False, fallback=None):
         """The stored message, ready to be sent as forwarded, or None if the
-        type is not supported yet."""
+        type is not supported yet. `fallback`: the client's description of a
+        text message, used only when the store does not hold the message."""
         from neonize.proto.waE2E.WAWebProtobufsE2E_pb2 import Message
+        import forwarding
         _, _, mid, _ = self.id_parts(serial)
         original = self.db.wpp_message(mid)
         if original is None:
-            return None
+            original = forwarding.described(fallback)
+            if original is None:
+                log.info("forward: message not in the store and not described as text")
+                return None
+            log.info("forward: text built from the client's description (not stored here)")
         record = self.db.media_record(mid)
         if record:
             msg = Message.FromString(record)
             field = msgmap.media_field(msg)
             if not field:
+                log.info("forward: stored record without a media field")
                 return None
             sub = getattr(msg, field)
             if hasattr(sub, "caption") and original.get("caption"):
@@ -503,8 +510,10 @@ class Session(chat_aliases.ChatAlias, chat_timers.ChatTimers, read_receipts.Read
             sub.contextInfo.isForwarded = True
             sub.contextInfo.forwardingScore = 1
             return msg
-        import forwarding
-        return forwarding.plain_forward(original, keep_preview)
+        forwarded = forwarding.plain_forward(original, keep_preview)
+        if forwarded is None:
+            log.info("forward: type %r cannot be forwarded yet", original.get("type"))
+        return forwarded
 
     # ------------------------------------------------------------ polls
     def _vote_received(self, o, e):
@@ -957,6 +966,7 @@ class Session(chat_aliases.ChatAlias, chat_timers.ChatTimers, read_receipts.Read
                 o = e.Info.MessageSource
                 if history_resume.received(self, e.Message, bool(o.IsFromMe)):
                     return      # the phone's answer to a history block request
+                recent_conversations.received(self, e.Message, bool(o.IsFromMe))
                 chat = jid_text(o.Chat)
                 if message_rules.is_channel_chat(chat):
                     return      # channel posts are not conversations
@@ -2647,13 +2657,23 @@ def create_app(folder, fixed=""):
             body = await req.json()
         except Exception:
             body = None            # the body is optional: it only carries the progressId
+        sticker_sound = None
+        if isinstance(body, dict) and body.get("type") == "audio":
+            # the client asks for the sound of a sticker with sound, not its picture
+            sticker_sound = msgmap.sound_of_sticker(message)
+            if sticker_sound is not None:
+                message = sticker_sound
         try:
             async def download(message):
                 return await transfers.download_with_progress_async(
                     s.client, message, body, s.emit, s.name)
-            # an expired link: the phone is asked to upload the media again
-            data = await media_retry.download_async(
-                s, message, req.match_info["msgid"], download)
+            if sticker_sound is not None:
+                # no re-upload request: its answer is keyed by the sticker's own media
+                data = await download(message)
+            else:
+                # an expired link: the phone is asked to upload the media again
+                data = await media_retry.download_async(
+                    s, message, req.match_info["msgid"], download)
         except Exception as error:
             log.exception("download")
             status = transfers.status_for_download_error(error)
@@ -3292,10 +3312,12 @@ def create_app(folder, fixed=""):
         ids = body["messageId"]
         ids = ids if isinstance(ids, list) else [ids]
         sent, new_ids = [], []
+        # the client's text for a message the store does not hold (one id per call)
+        fallback = body.get("fallback") if len(ids) == 1 else None
         for serial in ids:
             msg = await in_thread(s.message_to_forward, serial,
                                   bool(body.get("keepVoice")),
-                                  isinstance(body.get("linkPreview"), dict))
+                                  isinstance(body.get("linkPreview"), dict), fallback)
             if msg is None:
                 return web.json_response(
                     {"status": "error", "message": "message type not yet forwardable"},

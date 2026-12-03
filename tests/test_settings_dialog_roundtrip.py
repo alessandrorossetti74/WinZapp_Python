@@ -41,6 +41,13 @@ def _write(path):
 # tmp_path when the value depends on it), how to set the controls, and how to
 # tell the reopened dialog shows it. Every function receives (dialog, tmp_path).
 SCENARIOS = {
+    # Settings > General, what a finished background update download does
+    # (update_replace.py).
+    "update_ready_action": dict(
+        saves={("general", "update_ready_action"): "notify"},
+        set=lambda d, t: d._update_ready_choice.SetSelection(1),
+        shows=lambda d, t: d._update_ready_choice.GetSelection() == 1,
+    ),
     # Settings > General > Notifications (core/notification_burst.py).
     "notification_burst_limit": dict(
         saves={("general", "notification_burst_limit"): 7},
@@ -52,6 +59,18 @@ SCENARIOS = {
         saves={("user_interface", "message_list_open_position"): "last_focused"},
         set=lambda d, t: d._open_position_radio.SetSelection(1),
         shows=lambda d, t: d._open_position_radio.GetSelection() == 1,
+    ),
+    # Settings > Interface (ui/dialogs/font_scale_options.py).
+    "font_scale_percent": dict(
+        saves={("user_interface", "font_scale_percent"): 150},
+        set=lambda d, t: d._font_scale_choice.SetSelection(3),
+        shows=lambda d, t: d._font_scale_choice.GetSelection() == 3,
+    ),
+    # Settings > Messages (ui/dialogs/message_reading_options.py).
+    "message_reading_profile": dict(
+        saves={("user_interface", "message_reading_profile"): "content_first"},
+        set=lambda d, t: d._reading_profile_radio.SetSelection(1),
+        shows=lambda d, t: d._reading_profile_radio.GetSelection() == 1,
     ),
     "remove_bookmarks_after_use": dict(
         saves={("user_interface", "remove_bookmarks_after_use"): True},

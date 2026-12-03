@@ -6,7 +6,7 @@ from hashlib import sha256
 from urllib.parse import urlsplit
 
 from core.ai_media.auto import PAUSING_CATEGORIES, charged, limit_reached
-from core.ai_media.config import PROVIDERS, _view_once, valid_model
+from core.ai_media.config import KEYED_PROVIDERS, _view_once, valid_model
 from core.transcription.auto_queue import AGE_CHOICES_MINUTES, too_old
 from core.quote_recovery import RECOVERED_FROM_QUOTE
 from core.ai_media.errors import DescriptionError
@@ -24,7 +24,9 @@ LOCAL_LLM_URLS = {"ollama": "http://localhost:11434/v1", "lm_studio": "http://lo
 CUSTOM = ("custom_openai", "custom_anthropic", *LOCAL_LLM_URLS)
 #: The engines that are not a language model: no model to test, no prompt.
 NON_LLM = (LOCAL, *services.SERVICES)
-PROVIDER_NAMES = ({key: spec.name for key, spec in PROVIDERS.items()} | {"grok": "Grok (xAI)"}
+#: Translation keeps its own "ollama"/"lm_studio" entries below; the AI media
+#: local servers (ids "local_*" in ai_media.config) are a separate setting.
+PROVIDER_NAMES = ({key: spec.name for key, spec in KEYED_PROVIDERS.items()} | {"grok": "Grok (xAI)"}
                   | {"ollama": "Ollama", "lm_studio": "LM Studio"} | services.NAMES)
 MAX_TEXT_CHARS = 12000
 GEMINI_DEFAULT_MODEL = "gemini-flash-lite-latest"
@@ -313,16 +315,19 @@ def message_identity(message):
     return None
 
 
-def cached_translation(results, message):
+def cached_translation(results, message, *, text=None):
+    source = message_text(message) if text is None else (text or "")
+    if not source:
+        return ""
     result = results.get(message_identity(message))
-    return result[2] if result and result[1] == message_text(message) and result[2] != result[1] else ""
+    return result[2] if result and result[1] == source and result[2] != result[1] else ""
 
 
-def translated_body(original, results, message, t, display=None, *, shown=None, framed=None):
+def translated_body(original, results, message, t, display=None, *, shown=None, framed=None, text=None):
     """The row text with the cached translation. ``shown`` turns the answer
     into what the row reads (mentions as names); ``framed`` wraps it the way
     the original body is wrapped (the link preview) when it replaces it."""
-    translated = cached_translation(results, message)
+    translated = cached_translation(results, message, text=text)
     if not translated:
         return original
     if shown is not None:
@@ -382,7 +387,7 @@ def list_models(config, key, token):
     if provider in CUSTOM or provider == "grok":
         base, headers = _endpoint(config, key)
         request = (base + "/models", headers, {})
-    elif provider in PROVIDERS:
+    elif provider in KEYED_PROVIDERS:
         request = _list_request(provider, key)
     else:
         raise DescriptionError("request")

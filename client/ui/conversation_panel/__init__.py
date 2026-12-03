@@ -19,6 +19,7 @@ Where to look (and where new code goes):
     composer                 message field: spell check, link preview, keys, paste
     group_calls              visible-group call discovery and ongoing-call join button
     message_drafts           the field's text kept per conversation, like WhatsApp Web
+    draft_persistence        those drafts kept on disk, encrypted, across restarts (a base of message_drafts)
     emoticon_conversion      ":)" -> emoji while typing and at send, Backspace undo
     text_sending             sending/editing text, pending rows, cancelled sends
     voice_recording          recording and sending voice messages
@@ -34,6 +35,9 @@ Where to look (and where new code goes):
     message_actions          star, pin, delete, cancel, edit, resend
     message_stars            sequential star jobs, explicit old-star migration
     message_accels           accelerator handlers for messages
+    semantic_jump            next/previous unplayed voice, media, document, poll or link
+    row_reading              configurable reading order and concise repeats for message rows
+    dictation                dictating into the message field with the local Whisper (ACC-03)
     bulk_messages            bulk actions on selected messages
     bulk_copy_files          copying the selected files (and text) to the clipboard as files
     bulk_transcription       transcribing the selected messages in one go (#469)
@@ -48,11 +52,14 @@ Where to look (and where new code goes):
     media_files              opening/saving/downloading media, transfer progress
     message_data             the Message data window (local history, live receipts, group breakdown)
     ai_actions               transcribe/describe a message's media with the person's AI providers
+    ai_full_video            "Understand full video": the video's saved or local transcription for the AI window
     summary_actions          AI summary of unread / from here / selected messages (Online AI), button, menus
     summary_voice            transcribes a summary's voice messages (local Whisper) before it is sent
     summary_voice_choice     asks how: local, online (own provider and consent) or not at all
     summary_voice_online     the online transcription worker of that step
+    summary_visual           describes a summary's pictures and videos (online AI, after consent) before it is sent
     translation_actions      translating a message and the chats that translate on arrival
+    voice_translation        translating foreign voice messages (transcribe, then translate the text)
     translation_backlog      translating what a chat already holds (on turning it on, selected messages)
     translation_to_end       translating from a message to the end of the chat; cancelling a run
     ai_writing               writing help on the draft
@@ -82,6 +89,7 @@ Where to look (and where new code goes):
     selection_rules          pure chat multi-selection rules
     bulk_copy_plan           which selected messages copy as text, which as files; staged names
     transfer_gauge           the focus-keeping transfer gauge control
+    audio_seek               jump the playing voice message to a second (the transcription's [mm:ss] list)
 
 Rules for this package:
 

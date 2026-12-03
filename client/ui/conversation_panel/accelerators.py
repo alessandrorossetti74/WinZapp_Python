@@ -169,6 +169,7 @@ class AcceleratorsMixin:
         self.ID_SUMMARIZE_SELECTED  = wx.NewIdRef()  # summarize the selected messages (Ctrl+Alt+Shift+I)
         self.ID_TRANSLATE_FROM_HERE = wx.NewIdRef()  # translate from this message to the end (Alt+Shift+Y)
         self.ID_TRANSLATE_SELECTED  = wx.NewIdRef()  # translate the selected messages (Ctrl+Alt+Shift+Y)
+        self.ID_MOVE_RETURN_MARK = wx.NewIdRef()
         self.ID_ALT_FOCUS_LIST  = wx.NewIdRef()  # focus messages list     (Alt+<list-label mnemonic>)
         self.ID_ALT_R           = wx.NewIdRef()  # reply                   (Alt+R)
         self.ID_ALT_SHIFT_D     = wx.NewIdRef()  # message data            (Alt+Shift+D)
@@ -254,6 +255,21 @@ class AcceleratorsMixin:
         self.ID_ALT_SHIFT_DELETE = wx.NewIdRef()
         self.ID_BULK_DELETE_TRANSCRIPTIONS = wx.NewIdRef()
         self.ID_BULK_DELETE     = wx.NewIdRef()  # delete selected         (Ctrl+Shift+Delete)
+        # Next / previous message of a kind (semantic_jump.py): unplayed voice,
+        # image/video/sticker, document, poll, link. Alt+F5..F9 go forward and
+        # Alt+Shift+F5..F9 back, like F3 / Shift+F3 in the search.
+        self.ID_JUMP_AUDIO_NEXT = wx.NewIdRef()
+        self.ID_JUMP_AUDIO_PREV = wx.NewIdRef()
+        self.ID_JUMP_MEDIA_NEXT = wx.NewIdRef()
+        self.ID_JUMP_MEDIA_PREV = wx.NewIdRef()
+        self.ID_JUMP_DOCUMENT_NEXT = wx.NewIdRef()
+        self.ID_JUMP_DOCUMENT_PREV = wx.NewIdRef()
+        self.ID_JUMP_POLL_NEXT = wx.NewIdRef()
+        self.ID_JUMP_POLL_PREV = wx.NewIdRef()
+        self.ID_JUMP_LINK_NEXT = wx.NewIdRef()
+        self.ID_JUMP_LINK_PREV = wx.NewIdRef()
+        # Dictate into the message field (dictation.py), start and stop (Ctrl+Shift+J).
+        self.ID_DICTATE = wx.NewIdRef()
         # ── Audio speed ──────────────────────────────────────────────────────
         self.ID_ALT_COMMA       = wx.NewIdRef()  # decrease audio speed    (Alt+,)
         self.ID_ALT_PERIOD      = wx.NewIdRef()  # increase audio speed    (Alt+.)
@@ -295,6 +311,7 @@ class AcceleratorsMixin:
             (CAS,              ord("I"),          self.ID_SUMMARIZE_SELECTED),
             (AS,               ord("Y"),          self.ID_TRANSLATE_FROM_HERE),
             (CAS,              ord("Y"),          self.ID_TRANSLATE_SELECTED),
+            (CS,               wx.WXK_F9,         self.ID_MOVE_RETURN_MARK),
             (wx.ACCEL_CTRL,    ord("R"),         self.ID_CTRL_R),
             (wx.ACCEL_ALT,     ord("2"),         self.ID_ALT_2),
             (wx.ACCEL_NORMAL,  wx.WXK_ESCAPE,    self.ID_ESC),
@@ -361,6 +378,17 @@ class AcceleratorsMixin:
             (CAS,              ord("N"),           self.ID_BULK_TRANSCRIBE_INLINE),
             (CAS,              wx.WXK_DELETE,      self.ID_BULK_DELETE_TRANSCRIPTIONS),
             (CS,               wx.WXK_DELETE,      self.ID_BULK_DELETE),
+            (wx.ACCEL_ALT,     wx.WXK_F5,      self.ID_JUMP_AUDIO_NEXT),
+            (AS,               wx.WXK_F5,      self.ID_JUMP_AUDIO_PREV),
+            (wx.ACCEL_ALT,     wx.WXK_F6,      self.ID_JUMP_MEDIA_NEXT),
+            (AS,               wx.WXK_F6,      self.ID_JUMP_MEDIA_PREV),
+            (wx.ACCEL_ALT,     wx.WXK_F7,      self.ID_JUMP_DOCUMENT_NEXT),
+            (AS,               wx.WXK_F7,      self.ID_JUMP_DOCUMENT_PREV),
+            (wx.ACCEL_ALT,     wx.WXK_F8,      self.ID_JUMP_POLL_NEXT),
+            (AS,               wx.WXK_F8,      self.ID_JUMP_POLL_PREV),
+            (wx.ACCEL_ALT,     wx.WXK_F9,      self.ID_JUMP_LINK_NEXT),
+            (AS,               wx.WXK_F9,      self.ID_JUMP_LINK_PREV),
+            (CS,               ord("J"),          self.ID_DICTATE),
         ] + [
             # No default key (mod 0, key 0): the entry only ties the command to
             # its catalogue row; the user's own binding is what registers.
@@ -390,6 +418,8 @@ class AcceleratorsMixin:
         self.Bind(wx.EVT_MENU, self._on_summary_selected_shortcut,  id=self.ID_SUMMARIZE_SELECTED)
         self.Bind(wx.EVT_MENU, self._on_translate_from_here_shortcut, id=self.ID_TRANSLATE_FROM_HERE)
         self.Bind(wx.EVT_MENU, self._on_translate_selected_shortcut,  id=self.ID_TRANSLATE_SELECTED)
+        self.Bind(wx.EVT_MENU, lambda e: self._on_bookmark_set_or_jump(
+            0, replace_at=self.messages_list.GetFocusedItem()), id=self.ID_MOVE_RETURN_MARK)
         self.Bind(wx.EVT_MENU, self.on_record_voice_message,       id=self.ID_CTRL_R)
         self.Bind(wx.EVT_MENU, self._on_record_system_audio,       id=self.ID_CTRL_SHIFT_H)
         self.Bind(wx.EVT_MENU, self._on_accel_resend_message,      id=self.ID_CTRL_SHIFT_Y)
@@ -452,6 +482,16 @@ class AcceleratorsMixin:
         self.Bind(wx.EVT_MENU, self._on_accel_bulk_delete_transcriptions,
                   id=self.ID_BULK_DELETE_TRANSCRIPTIONS)
         self.Bind(wx.EVT_MENU, self._on_accel_bulk_delete,          id=self.ID_BULK_DELETE)
+        for _kind, _next_id, _prev_id in (
+            ("audio", self.ID_JUMP_AUDIO_NEXT, self.ID_JUMP_AUDIO_PREV),
+            ("media", self.ID_JUMP_MEDIA_NEXT, self.ID_JUMP_MEDIA_PREV),
+            ("document", self.ID_JUMP_DOCUMENT_NEXT, self.ID_JUMP_DOCUMENT_PREV),
+            ("poll", self.ID_JUMP_POLL_NEXT, self.ID_JUMP_POLL_PREV),
+            ("link", self.ID_JUMP_LINK_NEXT, self.ID_JUMP_LINK_PREV),
+        ):
+            self.Bind(wx.EVT_MENU, lambda e, k=_kind: self._on_accel_semantic_jump(k, True), id=_next_id)
+            self.Bind(wx.EVT_MENU, lambda e, k=_kind: self._on_accel_semantic_jump(k, False), id=_prev_id)
+        self.Bind(wx.EVT_MENU, self._on_dictation_shortcut,         id=self.ID_DICTATE)
         for _d in range(10):
             self.Bind(wx.EVT_MENU, lambda e, d=_d: self._on_accel_review_message(d), id=self.ID_REVIEW[_d])
             self.Bind(wx.EVT_MENU, lambda e, d=_d: self._on_accel_quick_reaction(d), id=self.ID_QUICK_REACTION[_d])

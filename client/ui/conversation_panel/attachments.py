@@ -12,6 +12,7 @@ import threading
 import time
 import uuid
 import wx
+from core.menu_binds import releases_menu_binds
 from ui.conversation_panel.channel_conversation import (
     refuse_attachments_in_channel, refuse_in_channel)
 from core.utils import (
@@ -36,6 +37,7 @@ class AttachmentsMixin:
 
     # ── Attachment handling ──────────────────────────────────────────────────
 
+    @releases_menu_binds
     def on_add_attachment(self, event=None):
         """Open a popup menu to choose the attachment type."""
         if self.conversation is None:
@@ -241,6 +243,11 @@ class AttachmentsMixin:
             return
         self._caption_field.SetValue(typed)
         self.message_field.SetValue("")
+        # The panel is already shown, so the field's change handler returned
+        # early: the text moved to the caption is no longer an unsent draft.
+        note_draft = getattr(self, "_note_draft_changed", None)
+        if callable(note_draft):
+            note_draft("")
 
     def _rebuild_attachment_list(self):
         """Rebuild the per-file remove-buttons to match _staged_attachments."""

@@ -10,6 +10,7 @@
   <tr><td class="field-name">Ctrl+Shift+D</td><td>Descartar la grabación</td></tr>
   <tr><td class="field-name">Ctrl+Shift+H</td><td>Grabar micrófono y audio del ordenador</td></tr>
 </table>
+<p>En Ajustes &gt; Audio &gt; Reproducción de audio puedes elegir si al empezar a grabar con el micrófono se pausa el mensaje de voz que estás escuchando. La opción está activada por defecto. Puedes reanudarlo desde el mismo punto.</p>
 <ul>
   <li><strong>Canales de grabación de mensajes de voz:</strong> Hay un solo botón de grabación. En Ajustes &gt; Audio, "Canales de grabación de mensajes de voz" ofrece "Automático (usar los canales del dispositivo)" (predeterminado), "Mono (mezclar izquierda y derecha)" y "Estéreo (si está disponible)". Automático y Estéreo mantienen dos canales si el dispositivo los admite y usan mono en caso contrario. Mono calcula la media de los canales izquierdo y derecho: úsalo para un micrófono conectado solo a INPUT 1 o INPUT 2 de una interfaz de audio. Con una sola entrada activa, el volumen disminuye tras la mezcla, y no se aplica ganancia automática. En Automático, una grabación con un lado en silencio total se envía en mono, a partir del lado con sonido. La elección se fija al iniciar la grabación y también se aplica a la escucha en pausa. No afecta a las llamadas ni a la grabación de micrófono + audio del ordenador. Los mensajes de voz estéreo también se reproducen en iPhone.</li>
   <li><strong>Micrófono + audio del ordenador:</strong> graba en un solo mensaje tu voz y lo que reproduce el ordenador (un vídeo, música, el lector de pantalla). Durante la grabación, dos deslizadores ajustan el volumen de los demás sonidos y de NVDA (sin NVDA, el segundo está desactivado); solo se aplican a la grabación y se guardan por cuenta. Antes de empezar, WinZapp avisa de que todo lo que suene irá a la grabación, con "No volver a mostrar" (la opción "Avisar antes de grabar el audio del ordenador" devuelve el aviso). Si WinZapp se bloquea uno o dos segundos (ordenador lento u ocupado), se omite el sonido de ese instante y la grabación continúa. La grabación se envía como mensaje de voz, en estéreo cuando los dos canales tienen sonido.</li>
@@ -20,6 +21,13 @@
   <li>Si la biblioteca de tipos de archivo del equipo (libmagic) no carga, Neonize reconoce el tipo por el propio archivo y el mensaje de voz se envía con normalidad.</li>
   <li>Los mensajes de voz en mono se graban a 64 kbps de forma predeterminada y los de estéreo a 128 kbps. En Ajustes &gt; Audio, "Tasa de bits de los mensajes de voz (kbps)" (mono) y "Tasa de bits de los mensajes de voz en estéreo (kbps)" permiten elegir de 32 a 256 kbps.</li>
 </ul>
+
+<h3>Dictar en el mensaje</h3>
+<table class="field-table">
+  <tr><th>Atajo</th><th>Acción</th></tr>
+  <tr><td class="field-name">Ctrl+Shift+J</td><td>Empieza a dictar en el campo del mensaje; vuelve a pulsar para parar e insertar el texto</td></tr>
+</table>
+<p>En el campo del mensaje, pulsa <kbd>Ctrl+Shift+J</kbd> para dictar: el sonido de la grabación de voz avisa de que está escuchando, hablas y la misma tecla lo detiene. La voz se transcribe en este equipo, con la transcripción local de Whisper que ya configuraste (se aplican tu vocabulario y tus opciones de idioma), y el texto entra en la posición del cursor del mensaje; si hay texto seleccionado, se sustituye, y <kbd>Ctrl+Z</kbd> lo recupera. WinZapp lee lo insertado (solo las primeras palabras si es largo) y el foco se queda en el campo. El mensaje nunca se envía solo, el audio nunca se guarda ni se envía a ningún sitio, y no se descarga nada: si no hay un modelo listo, WinZapp dice el motivo. Mientras escucha, también se aplica la opción que silencia la voz de WinZapp durante las grabaciones. Pulsar la tecla mientras se abre o transcribe lo cancela, y salir de la conversación también. No empieza durante la grabación de un mensaje de voz ni durante una llamada (y lo dice), y un mensaje de voz no empieza mientras dictas. Un dictado dura hasta 5 minutos. Puedes cambiar la tecla en la pestaña Atajos de teclado de Configuración.</p>
 
 <h3>Escuchar</h3>
 <ul>

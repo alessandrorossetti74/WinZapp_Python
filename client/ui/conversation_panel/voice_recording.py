@@ -19,6 +19,7 @@ import wx
 from core.ordered_dispatch import voice_dispatcher
 from core.pending_timestamp import pending_send_timestamp
 from ui.conversation_panel.channel_conversation import refuse_in_channel
+from ui.conversation_panel.audio_playback import pause_voice_for_recording
 from main_window.typing_feedback import stop_typing_for_capture
 from core.message_queue import PendingMessage
 from core.message_resend import RESEND_PATH_KEY
@@ -33,6 +34,7 @@ from core.voice_recording_mode import (
 from core.voice_nr_send_plan import plan_send_reduction
 from core.voice_nr_options import (
     effective_nr_on_failure, nr_local_id, voice_nr_engine, voice_nr_moment)
+from core import dictation
 from core.focus_cloak import cloak_panel_focus_fallback
 from app_paths import data_path
 from core.utils import decrypt_bytes, encrypt
@@ -194,6 +196,9 @@ class VoiceRecordingMixin:
             return
         if self.conversation is None:
             return
+        if dictation.is_active(self):
+            self._dictation_say(dictation.REFUSED_BY_DICTATION_I18N_KEY)
+            return
 
         if pyaudio is None:
             # No wheel exists for PyAudio on Python 3.14 at the time of
@@ -205,6 +210,7 @@ class VoiceRecordingMixin:
             return
 
         stop_typing_for_capture(self.main_window)
+        pause_voice_for_recording(self)
         # This preference belongs to the recording, including its preview
         # and delayed send worker. Settings changes affect the next recording.
         self._recording_channel_mode = voice_recording_mode(

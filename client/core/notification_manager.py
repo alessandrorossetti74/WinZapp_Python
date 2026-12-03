@@ -44,6 +44,7 @@ from app_paths import _is_frozen
 from core.i18n import I18n
 from core.mention_all import says_everyone
 from core.view_once import VIEW_ONCE_UNAVAILABLE_TYPE
+from core.sticker_sound import label_key
 from core.commerce import message_label as commerce_message_label
 from core.message_queue import PendingMessage
 from core.utils import looks_like_binary_blob, link_preview_text, is_voice_message, video_label
@@ -287,7 +288,7 @@ def format_notification_body(msg: dict, main_window, i18n) -> str:
 
     # ── Sticker ───────────────────────────────────────────────────────────────
     if msg_type == "stickerMessage":
-        return i18n.t("sticker")
+        return i18n.t(label_key(msg_obj.get("stickerMessage")))
 
     # ── View once (only on the phone — core/view_once.py) ─────────────────────
     if msg_type == VIEW_ONCE_UNAVAILABLE_TYPE:
@@ -777,6 +778,28 @@ def toaster_aumid_candidates(app_id: str, fallback: str, packaged_aumid: str = "
     return candidates
 
 
+def hide_group_banners(history_items, notifier, group: str) -> int:
+    """Dismiss the on-screen banner of every toast of ``group``.
+
+    Removing a toast from the notification history takes it out of the
+    notification area but does not reliably dismiss a banner still showing:
+    the next toast then waited, queued behind that banner, until it timed
+    out (several seconds). ``ToastNotifier.hide`` is what dismisses it.
+    Best effort: a failure on one toast never stops the others. Returns how
+    many were hidden.
+    """
+    hidden = 0
+    for item in list(history_items or ()):
+        try:
+            if getattr(item, "group", None) != group:
+                continue
+            notifier.hide(item)
+            hidden += 1
+        except Exception:
+            continue
+    return hidden
+
+
 class _ClearRequest:
     """Queue item: remove the toast shown for ``jid`` (its chat was read)."""
 
@@ -1070,6 +1093,15 @@ class NotificationManager:
         toaster = self._toaster
         if toaster is None:
             return
+        # Dismiss a banner that is still on screen first; see hide_group_banners.
+        try:
+            from winrt.windows.ui.notifications import ToastNotificationManager
+            hide_group_banners(
+                ToastNotificationManager.history.get_history_with_id(toaster._AUMID),
+                toaster.toastNotifier, self.TOAST_GRP,
+            )
+        except Exception:
+            logging.debug("[NotificationManager] hiding the banner failed", exc_info=True)
         try:
             toaster.remove_toast_group(self.TOAST_GRP)
             return

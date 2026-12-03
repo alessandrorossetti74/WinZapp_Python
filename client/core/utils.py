@@ -1094,6 +1094,8 @@ DEFAULT_SETTINGS = {
         # migration.
         "background_update_downloads": False,
         "update_on_exit": False,
+        # "ask" or "notify" (update_replace.py).
+        "update_ready_action": "ask",
         # Offer every WPPConnect Server release, not only the approved ones
         # (core/wpp_upstream.py). Off: the approved list, as since it existed.
         "wpp_all_updates": False,
@@ -1166,7 +1168,9 @@ DEFAULT_SETTINGS = {
         "popup_enabled": True,
         # say who joins or leaves a group call held here (call_participants.py)
         "announce_participant_joined": True,
-        "announce_participant_left": True
+        "announce_participant_left": True,
+        # speak the live captions of a call aloud (call_captions_window.py)
+        "captions_speak": False
     },
     "profile_backup": {
         # Settings > Cópia de segurança: keep no restore point at all
@@ -1188,6 +1192,7 @@ DEFAULT_SETTINGS = {
     "user_interface": {
         "messages_page_size": 200,
         "page_jump_size": 15,
+        "font_scale_percent": 100,
         "focus_on_open": "message_field",
         "message_list_open_position": "unread_or_last",
         "remove_bookmarks_after_use": False,
@@ -1204,6 +1209,9 @@ DEFAULT_SETTINGS = {
         # without an interaction (core/away_mode.py).
         "away_enabled": True,
         "away_minutes": 2,
+        # Off: only the focused window is online. On: online while the person
+        # is at the computer, even with the window in the background.
+        "stay_online_in_background": False,
         "page_up_down_step": 15,
         "self_reference_mode": "eu",
         "self_reference_custom_word": "",
@@ -1221,6 +1229,8 @@ DEFAULT_SETTINGS = {
         # is left: one draft per conversation, like WhatsApp Web
         # (core/message_drafts.py MODES).
         "message_draft_mode": "per_conversation",
+        # Those drafts also survive a restart, sealed with the install's key.
+        "persist_message_drafts": True,
         "preserve_typed_text_as_attachment_caption": True,
         "bulk_action_shortcuts": True,
         "confirm_mark_all_read": True,
@@ -1256,6 +1266,7 @@ DEFAULT_SETTINGS = {
         # Voice notes play one after the other. Off: each one ends on its own.
         "auto_play_voice_in_sequence": True,
         "auto_focus_next_audio": True,
+        "pause_voice_on_record": True,
         "selected_announcement_position": "end",
         # Where a chat row says how many new messages it has (issue 684):
         # "after" the name, as always, or "before" it (core/chat_row_text.py).
@@ -1264,6 +1275,9 @@ DEFAULT_SETTINGS = {
         "show_link_previews": True,
         "forwarded_prefix_enabled": False,
         "starred_prefix_enabled": False,
+        # How a message row is ordered and trimmed: "default", "content_first"
+        # or "concise" (ui/conversation_panel/row_reading.py).
+        "message_reading_profile": "default",
         # The message text window (Alt+C) wraps long lines at ~100 characters
         # (core/wrapped_text.py). Off: only the message's own breaks (#923).
         "message_viewer_word_wrap": True,
@@ -1321,7 +1335,11 @@ DEFAULT_SETTINGS = {
         # voice back (migrate_echo_cancellation_default() for old installs).
         "echo_cancellation": True,
         # Steady-noise suppression (fans, hiss, hum) on the outgoing microphone.
-        "noise_suppression": False
+        "noise_suppression": False,
+        # DPDFNet neural noise reduction on the outgoing microphone, a separate
+        # choice from the one above (core/call_neural_denoise.py): it needs the
+        # noise reduction model downloaded and uses more processor.
+        "neural_noise_suppression": False
     },
     # Camera choice for video calls, deliberately its own section for the
     # same reason as call_audio_devices above: swap devices per-call without

@@ -395,6 +395,66 @@ msgid "Ctrl+Right"
 msgstr "Ctrl+السهم الأيمن"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "account_merge_done"
+msgid ""
+"Merge finished: {messages} messages, {chats} chats and {files} files added "
+"from the other copy."
+msgstr ""
+"اكتمل الدمج: أُضيفت من النسخة الأخرى {messages} رسالة و{chats} محادثة "
+"و{files} ملف."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "account_merge_failed"
+msgid "The messages could not be merged. Nothing was changed."
+msgstr "تعذّر دمج الرسائل. لم يتغير أي شيء."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "account_merge_not_a_copy"
+msgid ""
+"That folder does not hold another copy of this account, so nothing was "
+"merged."
+msgstr ""
+"لا يحتوي هذا المجلد على نسخة أخرى من هذا الحساب، لذلك لم يتم دمج أي شيء."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "account_merge_offer"
+msgid ""
+"The WinZapp this account was copied from has {count} messages this one does "
+"not have. Merge them now? Nothing in the other WinZapp is changed."
+msgstr ""
+"يحتوي WinZapp الذي نُسخ منه هذا الحساب على {count} رسالة غير موجودة هنا. هل "
+"تريد دمجها الآن؟ لن يتغير شيء في WinZapp الآخر."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "account_merge_other_running"
+msgid ""
+"The other WinZapp is open. Close it, then start this one again to merge the "
+"messages."
+msgstr "WinZapp الآخر مفتوح. أغلقه ثم ابدأ هذا مرة أخرى لدمج الرسائل."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "account_merge_pick_folder"
+msgid ""
+"Choose the folder of the other WinZapp copy of this account (the one with "
+"WinZapp.exe)"
+msgstr ""
+"اختر مجلد النسخة الأخرى من WinZapp لهذا الحساب (المجلد الذي يحتوي على "
+"WinZapp.exe)"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "account_merge_restart"
+msgid ""
+"The messages the other copy has and this one lacks will be added when this account starts again. Close the other WinZapp first; nothing in it is changed.\n"
+"\n"
+"Close WinZapp now, then open it again to do the merge?"
+msgstr ""
+"ستُضاف الرسائل الموجودة في النسخة الأخرى وغير الموجودة هنا عند بدء هذا الحساب مرة أخرى. أغلق WinZapp الآخر أولًا؛ لن يتغير فيه شيء.\n"
+"\n"
+"هل تريد إغلاق WinZapp الآن ثم فتحه من جديد لإجراء الدمج؟"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/main_window/window_chrome.py
 msgctxt "account_switch_failed"
 msgid "Could not switch accounts. The other WinZapp process failed to start."
@@ -745,6 +805,33 @@ msgid "Send media to an AI provider?"
 msgstr "إرسال الوسائط إلى موفّر ذكاء اصطناعي؟"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_context_caption_label"
+msgid "Include the &caption when describing media"
+msgstr "تضمين الت&عليق عند وصف الوسائط"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_media_modes.py
+#, python-brace-format
+msgctxt "ai_context_consent"
+msgid ""
+"Your settings add the caption and the message this one replies to, when they"
+" exist, to the description request. For this media, {providers} may also "
+"receive that text, which other people wrote in the chat, besides the "
+"picture. This replaces the earlier notice that captions are not sent. Chat "
+"names and senders are still not sent. Do you want to continue?"
+msgstr ""
+"تضيف إعداداتك التعليق والرسالة التي يرد عليها هذا العنصر، إن وُجدا، إلى طلب "
+"الوصف. بالنسبة لهذه الوسائط، قد تتلقى {providers} هذا النص أيضًا، وقد كتبه "
+"أشخاص آخرون في المحادثة، إضافة إلى الصورة. هذا يحل محل الإشعار السابق بأن "
+"التعليقات لا تُرسل. أسماء المحادثات والمرسلين لا تزال غير مُرسلة. هل تريد "
+"المتابعة؟"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_context_quote_label"
+msgid "Include the &quoted message when describing media"
+msgstr "تضمين ال&رسالة المقتبسة عند وصف الوسائط"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_copy_answer"
 msgid "Copy latest answer"
 msgstr "نسخ أحدث إجابة"
@@ -852,6 +939,15 @@ msgstr ""
 "رفض الموفّر المفتاح أو الوصول إلى هذا النموذج. تحقق من المفتاح والأذونات."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_error_billing_overdue"
+msgid ""
+"Groq has restricted your organization because of overdue payments. Update "
+"the payment method in Groq Billing, then contact Groq support."
+msgstr ""
+"قيّدت Groq مؤسستك بسبب مدفوعات متأخرة. حدّث طريقة الدفع في قسم الفوترة لدى "
+"Groq، ثم تواصل مع دعم Groq."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_error_busy"
 msgid ""
 "An operation is already running. Wait or cancel it before starting another."
@@ -889,6 +985,16 @@ msgid ""
 msgstr "وصلت هذه الجلسة إلى حد الطلب أو المحادثة. أغلقها قبل بدء جلسة جديدة."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_error_local_url"
+msgid ""
+"The server address is not valid. Use http://localhost or http://127.0.0.1 "
+"with the port, or an https:// address, without a user name, password or "
+"parameters."
+msgstr ""
+"عنوان الخادم غير صالح. استخدم http://localhost أو http://127.0.0.1 مع "
+"المنفذ، أو عنوان https://، من دون اسم مستخدم أو كلمة مرور أو معاملات."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_error_media"
 msgid ""
 "The original media could not be downloaded or read. It may no longer be "
@@ -908,12 +1014,35 @@ msgid "This file exceeds the size limit for sending to an AI provider."
 msgstr "هذا الملف يتجاوز حد الحجم للإرسال إلى موفّر الذكاء الاصطناعي."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_error_model"
+msgid ""
+"The provider does not offer the selected model: it may have been removed or "
+"renamed. Choose another model in the provider's settings."
+msgstr ""
+"لا يوفّر الموفّر النموذج المحدد: ربما أُزيل أو تغيّر اسمه. اختر نموذجًا آخر "
+"في إعدادات الموفّر."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_error_network"
 msgid ""
 "Could not connect to the provider. Check your connection; no automatic retry"
 " was made."
 msgstr ""
 "لم يمكن الاتصال بالموفّر. تحقق من اتصالك؛ لم يتم إعادة المحاولة تلقائياً."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_error_ocr_language"
+msgid ""
+"Windows has no text recognition language installed. Add one in Settings, "
+"Time and language, Language and region."
+msgstr ""
+"لا توجد لغة للتعرف على النص مثبتة في ويندوز. أضف واحدة من الإعدادات، الوقت "
+"واللغة، اللغة والمنطقة."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_error_ocr_unavailable"
+msgid "Text recognition is not available on this computer."
+msgstr "التعرف على النص غير متاح على هذا الكمبيوتر."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_error_output_limit"
@@ -935,6 +1064,48 @@ msgstr ""
 "لا يوجد موفّر ذكاء اصطناعي متاح لهذا النوع من الوسائط. في الإعدادات > الذكاء"
 " الاصطناعي عبر الإنترنت: التفريغ النصي والأوصاف، أضف مفتاحاً لموفّر يتعامل "
 "معه وشغّله."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_error_providers_audio"
+msgid ""
+"None of the providers that are on and have a key can listen to audio. In "
+"Settings > Online AI: Transcriptions and Descriptions, turn on another one "
+"and add its key."
+msgstr ""
+"لا يستطيع أي من الموفّرين المفعّلين الذين لديهم مفتاح الاستماع إلى الصوت. في"
+" الإعدادات > الذكاء الاصطناعي عبر الإنترنت: التفريغ النصي والأوصاف، فعّل "
+"موفّراً آخر وأضف مفتاحه."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_error_providers_none"
+msgid ""
+"No AI provider is set up. In Settings > Online AI: Transcriptions and "
+"Descriptions, turn on a provider and add its key."
+msgstr ""
+"لم يتم إعداد أي موفّر للذكاء الاصطناعي. في الإعدادات > الذكاء الاصطناعي عبر "
+"الإنترنت: التفريغ النصي والأوصاف، فعّل موفّراً وأضف مفتاحه."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_error_providers_pdf"
+msgid ""
+"None of the providers that are on and have a key can read PDF files. In "
+"Settings > Online AI: Transcriptions and Descriptions, turn on another one "
+"and add its key."
+msgstr ""
+"لا يستطيع أي من الموفّرين المفعّلين الذين لديهم مفتاح قراءة ملفات PDF. في "
+"الإعدادات > الذكاء الاصطناعي عبر الإنترنت: التفريغ النصي والأوصاف، فعّل "
+"موفّراً آخر وأضف مفتاحه."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_error_providers_vision"
+msgid ""
+"None of the providers that are on and have a key can look at pictures or "
+"videos. In Settings > Online AI: Transcriptions and Descriptions, turn on "
+"another one and add its key."
+msgstr ""
+"لا يستطيع أي من الموفّرين المفعّلين الذين لديهم مفتاح النظر إلى الصور أو "
+"مقاطع الفيديو. في الإعدادات > الذكاء الاصطناعي عبر الإنترنت: التفريغ النصي "
+"والأوصاف، فعّل موفّراً آخر وأضف مفتاحه."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_error_question"
@@ -962,6 +1133,7 @@ msgid ""
 msgstr "رفض الموفّر الطلب. تحقق من معرف النموذج والإعدادات."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/summary_visual.py
 #: client/ui/conversation_panel/summary_voice_online.py
 msgctxt "ai_error_response"
 msgid "No usable answer was received from the provider."
@@ -1035,6 +1207,96 @@ msgid "Quick"
 msgstr "سريع"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/ai_actions.py
+#: client/ui/conversation_panel/ai_full_video.py
+#: client/ui/dialogs/ai_full_video.py
+msgctxt "ai_full_video"
+msgid "Understand full video"
+msgstr "فهم الفيديو كاملاً"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_full_video_busy"
+msgid ""
+"Another transcription is running. Wait for it to finish, then try again."
+msgstr "هناك تفريغ نصي آخر قيد التشغيل. انتظر حتى ينتهي ثم حاول مرة أخرى."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_full_video.py
+#, python-brace-format
+msgctxt "ai_full_video_consent"
+msgid ""
+"Still pictures taken from this video and the text transcribed on this "
+"computer from what is said in it may be sent to {providers}, in that order, "
+"if the earlier ones fail. The video's sound is never sent, but the text may "
+"contain private words of the people in the video. Your questions and the "
+"previous answers in this window may be sent too. This may incur API charges."
+" Provider data policies apply; the answer can be wrong. Do you want to "
+"continue?"
+msgstr ""
+"قد تُرسل صور ثابتة مأخوذة من هذا الفيديو، والنص المفرَّغ على هذا الكمبيوتر "
+"مما يُقال فيه، إلى {providers}، بهذا الترتيب، إذا فشلت السابقة. لا يُرسل صوت"
+" الفيديو أبداً، لكن النص قد يتضمن كلاماً خاصاً لأشخاص ظاهرين في الفيديو. وقد"
+" تُرسل أيضاً أسئلتك والإجابات السابقة في هذه النافذة. قد تترتب على ذلك رسوم "
+"واجهة برمجة التطبيقات (API). تسري سياسات بيانات الموفّر؛ قد تكون الإجابة غير"
+" صحيحة. هل تريد المتابعة؟"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_full_video.py
+#, python-brace-format
+msgctxt "ai_full_video_cut_notice"
+msgid ""
+"The transcribed text is long: only its first {chars} characters are sent."
+msgstr "النص المفرَّغ طويل: يُرسل أول {chars} حرف منه فقط."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_full_video_cut_status"
+msgid "Only the first {chars} characters of the transcribed speech were used."
+msgstr "استُخدم أول {chars} حرف فقط من الكلام المفرَّغ."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_full_video_declined"
+msgid "Nothing was sent."
+msgstr "لم يُرسل شيء."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_full_video.py
+#, python-brace-format
+msgctxt "ai_full_video_failed"
+msgid ""
+"The speech of this video could not be transcribed on this computer. {reason}\n"
+"\n"
+"Describe only the images instead? The answer will not cover what is said."
+msgstr ""
+"تعذر تفريغ كلام هذا الفيديو على هذا الكمبيوتر. {reason}\n"
+"\n"
+"هل تريد وصف الصور فقط بدلاً من ذلك؟ لن تشمل الإجابة ما يُقال."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_full_video_images_only"
+msgid "This answer covers only the images, not what is said."
+msgstr "تشمل هذه الإجابة الصور فقط، وليس ما يُقال."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_full_video_no_speech"
+msgid "No speech was found in this video. Describing only the images."
+msgstr "لم يُعثر على كلام في هذا الفيديو. سيتم وصف الصور فقط."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/ai_full_video.py
+msgctxt "ai_full_video_progress"
+msgid ""
+"Transcribing the speech of this video on this computer. The sound is not "
+"sent anywhere."
+msgstr ""
+"جارٍ تفريغ كلام هذا الفيديو على هذا الكمبيوتر. لا يُرسل الصوت إلى أي مكان."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_full_video_stopped"
+msgid "Transcription cancelled. Nothing was sent."
+msgstr "أُلغي التفريغ. لم يُرسل شيء."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_gemini_notice"
 msgid ""
 "Gemini: unpaid services may use inputs for product improvement and human "
@@ -1067,13 +1329,15 @@ msgstr ""
 "بالرسالة لا تزال تقدمه)"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
-#: client/ui/dialogs/ai_result_dialog.py
+#: client/ui/dialogs/ai_local_actions.py client/ui/dialogs/ai_result_dialog.py
+#: client/ui/dialogs/ai_result_streaming.py
 msgctxt "ai_history_answer"
 msgid "Answer:"
 msgstr "الإجابة:"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
-#: client/ui/dialogs/ai_result_dialog.py
+#: client/ui/dialogs/ai_local_actions.py client/ui/dialogs/ai_result_dialog.py
+#: client/ui/dialogs/ai_result_streaming.py
 msgctxt "ai_history_question"
 msgid "Your question:"
 msgstr "سؤالك:"
@@ -1140,7 +1404,118 @@ msgid "Types of me&dia handled..."
 msgstr "أنواع الو&سائط المعالجة…"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_cloud_model_notice"
+msgid ""
+"The Ollama model you chose runs in Ollama's cloud: even though the server is"
+" on this computer, what is sent is forwarded to Ollama's servers, and "
+"whoever runs them can read it."
+msgstr ""
+"نموذج Ollama الذي اخترته يعمل في سحابة Ollama: حتى لو كان الخادم على هذا "
+"الكمبيوتر، فإن ما يُرسَل يُعاد توجيهه إلى خوادم Ollama، ويمكن لمن يديرها "
+"قراءته."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_cloud_model_warning"
+msgid ""
+"This model runs in Ollama's cloud (its name ends in -cloud or :cloud). "
+"Pictures and text will leave this computer, so WinZapp asks for your consent"
+" first, like any online provider."
+msgstr ""
+"يعمل هذا النموذج في سحابة Ollama (ينتهي اسمه بـ -cloud أو :cloud). ستغادر "
+"الصور والنصوص هذا الكمبيوتر، لذلك يطلب WinZapp موافقتك أولًا، مثل أي موفّر "
+"عبر الإنترنت."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_connection_ok"
+msgid ""
+"The server answered. This does not check that the chosen model can read "
+"pictures."
+msgstr "ردّ الخادم. هذا لا يتحقق من قدرة النموذج المختار على قراءة الصور."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_models_empty"
+msgid ""
+"The server reports no installed models. Install one in Ollama or LM Studio, "
+"or type its identifier in the Model identifier field."
+msgstr ""
+"لا يُبلغ الخادم عن أي نماذج مثبتة. ثبّت نموذجًا في Ollama أو LM Studio، أو "
+"اكتب معرفه في حقل معرف النموذج."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_no_model"
+msgid ""
+"No model is chosen, so WinZapp does not use this provider. Use Get models "
+"and pick one."
+msgstr ""
+"لم يتم اختيار نموذج، لذلك لا يستخدم WinZapp هذا الموفّر. استخدم احصل على "
+"النماذج واختر واحدًا."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_provider_note"
+msgid ""
+"A language model that runs on your own computer or network. It needs no API "
+"key, and nothing is sent to an online provider while the address is this "
+"computer. Choose a model you installed (a vision model to describe "
+"pictures). It takes pictures, stickers, video frames and text, not voice "
+"messages or PDFs. Without a chosen model, WinZapp does not use it."
+msgstr ""
+"نموذج لغوي يعمل على جهازك أو شبكتك. لا يحتاج إلى مفتاح API ولا يُرسَل أي شيء"
+" إلى موفّر عبر الإنترنت ما دام العنوان هو هذا الكمبيوتر. اختر نموذجًا "
+"ثبّتَّه (نموذج رؤية لوصف الصور). يقبل الصور والملصقات وإطارات الفيديو "
+"والنصوص، وليس الرسائل الصوتية ولا ملفات PDF. وبدون نموذج مختار لا يستخدمه "
+"WinZapp."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_remote_notice"
+msgid ""
+"Ollama or LM Studio is set to an address that is not on this computer: what "
+"is sent goes to that server, and whoever runs it can read it."
+msgstr ""
+"تم ضبط Ollama أو LM Studio على عنوان ليس على هذا الكمبيوتر: ما يُرسَل يذهب "
+"إلى ذلك الخادم، ويمكن لمن يديره قراءته."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_remote_warning"
+msgid ""
+"This address is not on this computer. Pictures and text will be sent to that"
+" server, so WinZapp asks for your consent first, like any online provider."
+msgstr ""
+"هذا العنوان ليس على هذا الكمبيوتر. ستُرسَل الصور والنصوص إلى ذلك الخادم، "
+"لذلك يطلب WinZapp موافقتك أولًا، مثل أي موفّر عبر الإنترنت."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_state_bad_url"
+msgid "invalid address, not used"
+msgstr "عنوان غير صالح، غير مستخدم"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_state_cloud"
+msgid "model chosen, runs in the cloud"
+msgstr "تم اختيار نموذج، يعمل في السحابة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_state_no_model"
+msgid "no model chosen, not used"
+msgstr "لم يتم اختيار نموذج، غير مستخدم"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_state_ready"
+msgid "model chosen, runs on this computer"
+msgstr "تم اختيار نموذج، يعمل على هذا الكمبيوتر"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_state_remote"
+msgid "model chosen, remote server"
+msgstr "تم اختيار نموذج، خادم بعيد"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_local_url"
+msgid "Server &address"
+msgstr "&عنوان الخادم"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/core/ai_media/summary_voice_choice.py
+#: client/ui/dialogs/ai_full_video.py client/ui/dialogs/ai_media_modes.py
 #: client/ui/dialogs/ai_result_dialog.py
 #: client/ui/dialogs/ai_text_result_dialog.py
 #: client/ui/dialogs/ai_writing_dialog.py
@@ -1191,6 +1566,44 @@ msgstr ""
 "Scale المدفوعة. لا يستطيع WinZapp تحديد خطتك من مفتاح API."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_mode_custom"
+msgid "Use my own instruction"
+msgstr "استخدام تعليماتي الخاصة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_media_modes.py client/ui/dialogs/ai_writing_dialog.py
+msgctxt "ai_mode_instruction_label"
+msgid "Your instruction"
+msgstr "تعليماتك"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/ai_actions.py
+#: client/ui/dialogs/ai_media_modes.py
+msgctxt "ai_mode_label"
+msgid "Quick analysis"
+msgstr "تحليل سريع"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_mode_receipt"
+msgid "Read receipt, bill or PIX proof"
+msgstr "قراءة إيصال أو فاتورة أو إثبات PIX"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_mode_run"
+msgid "Analyze"
+msgstr "تحليل"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_mode_table"
+msgid "Read table or menu"
+msgstr "قراءة جدول أو قائمة طعام"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_mode_text_only"
+msgid "Extract only the text"
+msgstr "استخراج النص فقط"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_model"
 msgid "Model &identifier (advanced)"
 msgstr "&معرف النموذج (متقدم)"
@@ -1233,6 +1646,23 @@ msgid ""
 msgstr "قائمة النماذج جاهزة. اختر من حقل النموذج. لم يتغير نموذجك الحالي."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_local_actions.py
+msgctxt "ai_offline_no_text"
+msgid "No readable text was found in this picture."
+msgstr "لم يتم العثور على نص مقروء في هذه الصورة."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_offline_reading"
+msgid "Reading the text on this computer..."
+msgstr "جارٍ قراءة النص على هذا الكمبيوتر..."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_local_actions.py
+msgctxt "ai_offline_ready"
+msgid "Text read on this computer. Nothing was sent."
+msgstr "تمت قراءة النص على هذا الكمبيوتر. لم يتم إرسال أي شيء."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_pdf_accessible_label"
 msgid "Convert received PDFs to accessib&le text"
 msgstr "تحويل ملفات PDF المستلمة إل&ى نص يمكن الوصول إليه"
@@ -1241,6 +1671,45 @@ msgstr "تحويل ملفات PDF المستلمة إل&ى نص يمكن الو�
 msgctxt "ai_pdf_accessible_menu"
 msgid "Convert to accessible text"
 msgstr "تحويل إلى نص يمكن الوصول إليه"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_local_actions.py
+#, python-brace-format
+msgctxt "ai_pdf_local_incomplete"
+msgid "Only the first {pages} pages were read."
+msgstr "تمت قراءة أول {pages} صفحات فقط."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_local_actions.py
+#, python-brace-format
+msgctxt "ai_pdf_local_partial"
+msgid "{count} of {total} pages have no text and are missing here."
+msgstr "{count} من أصل {total} صفحات بلا نص وهي غير موجودة هنا."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_local_actions.py
+msgctxt "ai_pdf_local_ready"
+msgid ""
+"Text read from the PDF on this computer. Nothing was sent. Use Run again to "
+"have an AI also describe the pictures."
+msgstr ""
+"تمت قراءة النص من ملف PDF على هذا الكمبيوتر. لم يتم إرسال أي شيء. استخدم "
+"تشغيل مرة أخرى ليصف الذكاء الاصطناعي الصور أيضًا."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_pdf_reading_local"
+msgid "Reading the text of the PDF on this computer..."
+msgstr "جارٍ قراءة نص ملف PDF على هذا الكمبيوتر..."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_local_actions.py
+msgctxt "ai_pdf_scanned"
+msgid ""
+"This PDF has no text that can be read on this computer; it looks scanned. "
+"Asking the AI providers instead."
+msgstr ""
+"لا يحتوي ملف PDF هذا على نص يمكن قراءته على هذا الكمبيوتر، ويبدو أنه ممسوح "
+"ضوئيًا. سيتم سؤال مزودي الذكاء الاصطناعي بدلًا من ذلك."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_privacy_link"
@@ -1331,6 +1800,12 @@ msgctxt "ai_read_answers"
 msgid "Read &new answers aloud using WinZapp speech settings"
 msgstr "اقرأ الإجابات الجديدة بصوت &عالٍ باستخدام إعدادات الكلام في WinZapp"
 
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/ai_media_launch.py
+#: client/ui/conversation_panel/ai_actions.py
+msgctxt "ai_read_text_offline"
+msgid "Read text on this computer"
+msgstr "قراءة النص على هذا الكمبيوتر"
+
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/ai_result_dialog.py
 #: client/ui/dialogs/ai_text_result_dialog.py
@@ -1391,6 +1866,123 @@ msgid "Voice message transcription (online AI)"
 msgstr "تفريغ الرسالة الصوتية (ذكاء اصطناعي عبر الإنترنت)"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_general_check"
+msgid "&Use the general order for this task"
+msgstr "&استخدام الترتيب العام لهذه المهمة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_route_included"
+msgid "{provider} included, position {position}."
+msgstr "تم تضمين {provider}، الموضع {position}."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_route_left_out"
+msgid "{provider} left out of the route."
+msgstr "تم استبعاد {provider} من المسار."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_route_left_out_empty"
+msgid ""
+"{provider} left out. The route is now empty, so the general order is used."
+msgstr ""
+"تم استبعاد {provider}. أصبح المسار فارغًا، لذلك يُستخدم الترتيب العام."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_list_label"
+msgid "Pro&viders for this task (order = try order)"
+msgstr "ال&موفّرون لهذه المهمة (الترتيب = ترتيب المحاولة)"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_route_moved"
+msgid "{provider}, position {position}."
+msgstr "{provider}، الموضع {position}."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_not_ready"
+msgid "not ready (off, or no key or model)"
+msgstr "غير جاهز (متوقف، أو بلا مفتاح أو نموذج)"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_route_row_in"
+msgid "in the route, position {position}"
+msgstr "في المسار، الموضع {position}"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_row_out"
+msgid "left out"
+msgstr "مستبعد"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_route_summary_general"
+msgid "{task}: using the general order."
+msgstr "{task}: يُستخدم الترتيب العام."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_route_summary_route"
+msgid "{task}: own route, providers in it: {count}."
+msgstr "{task}: مسار خاص، عدد الموفّرين فيه: {count}."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_task_audio"
+msgid "Voice messages"
+msgstr "الرسائل الصوتية"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_task_image"
+msgid "Photos"
+msgstr "الصور"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_task_label"
+msgid "&Task"
+msgstr "نوع الم&همة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_task_pdf"
+msgid "PDF"
+msgstr "PDF"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_task_sticker"
+msgid "Stickers"
+msgstr "الملصقات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_task_video"
+msgid "Videos"
+msgstr "مقاطع الفيديو"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_task_writing"
+msgid "Writing help"
+msgstr "مساعدة الكتابة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_route_toggle_button"
+msgid "&Include or leave out"
+msgstr "&تضمين أو استبعاد"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
+msgctxt "ai_routes_button"
+msgid "Pro&viders by task..."
+msgstr "الموفّرون حسب نوع الم&همة…"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_result_dialog.py
+msgctxt "ai_saved_ready"
+msgid ""
+"Showing the description saved with this message. No new request was made."
+msgstr "عرض الوصف المحفوظ مع هذه الرسالة. لم يتم إرسال أي طلب جديد."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_send_media"
 msgid "Send &media"
 msgstr "&إرسال الوسائط"
@@ -1428,6 +2020,17 @@ msgstr "إظها&ر أو إخفاء المفتاح"
 msgctxt "ai_status_label"
 msgid "S&tatus"
 msgstr "ال&حالة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_result_streaming.py
+msgctxt "ai_streaming_arriving"
+msgid "The answer is arriving."
+msgstr "الإجابة تصل الآن."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_streaming_label"
+msgid "&Show answers as they arrive"
+msgstr "عرض الإ&جابات تدريجيا أثناء وصولها"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/conversation_panel/summary_actions.py client/ui/conversations.py
@@ -1470,6 +2073,11 @@ msgid "Summarize with AI from here to the end"
 msgstr "تلخيص بالذكاء الاصطناعي من هنا حتى النهاية"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_summary_hierarchy_label"
+msgid "Su&mmarize older messages too (several requests)"
+msgstr "تلخيص الرسائل الأ&قدم أيضًا (عدة طلبات)"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 #, python-brace-format
 msgctxt "ai_summary_left_out"
 msgid ""
@@ -1492,19 +2100,95 @@ msgstr ""
 "الملخص."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
-#: client/ui/conversation_panel/summary_actions.py
-msgctxt "ai_summary_not_available"
+msgctxt "ai_summary_no_provider"
 msgid ""
-"No summary available here: there are no messages to summarize, or Online AI "
-"is not on with the key of a provider that takes text."
+"No provider with a saved key can take text. To summarize messages, in "
+"Settings > Online AI: Transcriptions and Descriptions, turn on a provider "
+"and add its key."
 msgstr ""
-"لا يوجد ملخص متاح هنا: لا توجد رسائل لتلخيصها أو أن الذكاء الاصطناعي عبر "
-"الإنترنت غير مفعّل بمفتاح موفّر يقبل النص."
+"لا يوجد موفّر لديه مفتاح محفوظ يقبل النصوص. لتلخيص الرسائل، في الإعدادات > "
+"الذكاء الاصطناعي عبر الإنترنت: التفريغ النصي والأوصاف، فعّل موفّراً وأضف "
+"مفتاحه."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_summary_nothing"
 msgid "There are no text messages to summarize here."
 msgstr "لا توجد رسائل نصية لتلخيصها هنا."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_summary_off"
+msgid ""
+"AI features are off. To summarize messages, turn them on in Settings > "
+"Online AI: Transcriptions and Descriptions."
+msgstr ""
+"ميزات الذكاء الاصطناعي متوقفة. لتلخيص الرسائل، شغّلها في الإعدادات > الذكاء "
+"الاصطناعي عبر الإنترنت: التفريغ النصي والأوصاف."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_result_dialog.py
+#, python-brace-format
+msgctxt "ai_summary_part_failed"
+msgid ""
+"Part {part} of {total} could not be summarized, so no summary is shown: with"
+" a part missing it would look complete and it would not be."
+msgstr ""
+"تعذّر تلخيص الجزء {part} من {total}، لذلك لا يُعرض أي ملخص: مع غياب جزء "
+"سيبدو الملخص كاملًا وهو ليس كذلك."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_summary_part_heading"
+msgid "Part {part} of {total}"
+msgstr "الجزء {part} من {total}"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_summary_parts.py
+#, python-brace-format
+msgctxt "ai_summary_part_progress"
+msgid "Summarizing part {part} of {total}..."
+msgstr "جارٍ تلخيص الجزء {part} من {total}..."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/summary_actions.py
+#, python-brace-format
+msgctxt "ai_summary_parts_consent"
+msgid ""
+"Because you chose to also summarize older messages, a long backlog is sent "
+"in up to {parts} parts of about 12,000 characters, one request each, plus "
+"one last request that joins the summaries: up to {requests} requests in all."
+" Each request may be charged and goes to the providers above, in that order "
+"if one fails."
+msgstr ""
+"لأنك اخترت تلخيص الرسائل الأقدم أيضًا، يُرسل الحجم الكبير من الرسائل على ما "
+"يصل إلى {parts} أجزاء، نحو 12000 حرف لكل جزء، بطلب واحد لكل جزء، مع طلب أخير"
+" يجمع الملخصات: ما يصل إلى {requests} طلبات في المجموع. قد تترتب رسوم على كل"
+" طلب، ويُرسل إلى الموفّرين المذكورين أعلاه بهذا الترتيب إذا فشل أحدهم."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_summary_parts.py
+msgctxt "ai_summary_parts_merge_failed"
+msgid ""
+"The final step that joins the parts failed. Below are the summaries of each "
+"part, in chronological order."
+msgstr ""
+"فشلت الخطوة الأخيرة التي تجمع الأجزاء. فيما يلي ملخص كل جزء بالترتيب الزمني."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_summary_parts_merging"
+msgid "Joining the summaries of the {total} parts..."
+msgstr "جارٍ جمع ملخصات الأجزاء الـ{total}..."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_summary_parts_notice"
+msgid ""
+"Summary made in {parts} parts, joined in a final step, covering {count} "
+"messages. Follow-up questions are answered from the summaries of the parts, "
+"not from every message."
+msgstr ""
+"تم إعداد الملخص على {parts} أجزاء جُمعت في خطوة أخيرة، ويشمل {count} رسالة. "
+"تُجاب الأسئلة التالية بالاعتماد على ملخصات الأجزاء، لا على كل رسالة."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_summary_remember_consent"
@@ -1526,6 +2210,29 @@ msgstr "&إرسال النص"
 msgctxt "ai_summary_unread_menu"
 msgid "Summarize unread messages with AI"
 msgstr "تلخيص الرسائل غير المقروءة بالذكاء الاصطناعي"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_summary_visual_not_described"
+msgid ""
+"{count} pictures or videos were not described and appear only as markers."
+msgstr "لم يتم وصف {count} من الصور أو مقاطع الفيديو، وتظهر كعلامات فقط."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_summary_visual_over_limit"
+msgid ""
+"Only the newest {limit} pictures and videos were described; {count} older "
+"ones were not."
+msgstr ""
+"تم وصف أحدث {limit} من الصور ومقاطع الفيديو فقط؛ ولم يتم وصف {count} الأقدم."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/summary_visual.py
+#, python-brace-format
+msgctxt "ai_summary_visual_progress"
+msgid "Describing picture or video {index} of {total}..."
+msgstr "جارٍ وصف الصورة أو الفيديو {index} من {total}..."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/conversation_panel/summary_voice.py
@@ -1694,13 +2401,64 @@ msgstr ""
 "إشعار. تسري شروط Google؛ وقد تكون الترجمة خاطئة. هل تريد المتابعة؟"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
-#: client/ui/dialogs/ai_result_dialog.py
+#: client/ui/dialogs/settings_dialog.py
+msgctxt "ai_usage_button"
+msgid "Usa&ge summary..."
+msgstr "ملخ&ص الاستخدام…"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_usage_cleared"
+msgid "Usage counters reset."
+msgstr "تمت إعادة تعيين عدادات الاستخدام."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_usage_label"
+msgid "&Usage by provider"
+msgstr "&الاستخدام حسب الموفّر"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_usage_last"
+msgid "Last failure: {reason}"
+msgstr "آخر إخفاق: {reason}"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "ai_usage_line"
+msgid "{provider}: {ok} answered, {failed} failed."
+msgstr "{provider}: عدد الإجابات {ok}، عدد حالات الفشل {failed}."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_usage_none"
+msgid "Nothing counted yet."
+msgstr "لم يُحتسب شيء بعد."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_usage_reset"
+msgid "Reset &counters"
+msgstr "إعادة تعيين ال&عدادات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_video_frame_notice"
 msgid ""
 "Only one still picture taken from the video is sent, without its sound and "
 "with its information removed."
 msgstr ""
 "يُرسل صورة ثابتة واحدة مأخوذة من الفيديو فقط، دون صوتها ومع إزالة معلوماتها."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_video_frames_notice"
+msgid ""
+"Several still pictures taken from the video, joined into one image, are "
+"sent, without its sound and with its information removed."
+msgstr ""
+"تُرسل عدة صور ثابتة مأخوذة من الفيديو، مجمعة في صورة واحدة، دون صوتها ومع "
+"إزالة معلوماتها."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ai_video_several_frames_label"
+msgid "Describe videos from several &frames"
+msgstr "وصف الفيديو من عدة إ&طارات"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "ai_voice_model"
@@ -1720,6 +2478,24 @@ msgstr ""
 "قد يُرسَل النص الذي تكتبه إلى {providers}، بهذا الترتيب، إذا فشل السابقون. "
 "قد يترتب على ذلك رسوم API. لا تُرسَل أسماء المحادثات. تسري سياسات بيانات "
 "الموفر؛ وقد تكون النتيجة خاطئة. هل تريد المتابعة؟"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/ai_writing_dialog.py
+#, python-brace-format
+msgctxt "ai_writing_reply_consent"
+msgid ""
+"To suggest a reply, the last {count} messages of this conversation, with the"
+" names of who wrote them, and the text you are writing may be sent to "
+"{providers}, in that order if the previous ones fail. This may incur API "
+"charges. The conversation name is not sent. The provider's data policies "
+"apply; the suggestion may be wrong, and your draft is only replaced if you "
+"choose to. Do you want to continue?"
+msgstr ""
+"لاقتراح رد، قد يتم إرسال آخر {count} رسائل من هذه المحادثة مع أسماء من "
+"كتبوها، والنص الذي تكتبه، إلى {providers} بهذا الترتيب إذا فشلت السابقة. قد "
+"يؤدي ذلك إلى رسوم واجهة برمجة التطبيقات (API). اسم المحادثة لا يُرسل. تسري "
+"سياسات بيانات الموفّر؛ وقد يكون الاقتراح غير صحيح، ولن تُستبدل مسودتك إلا "
+"إذا اخترت ذلك. هل تريد المتابعة؟"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/conversation_data_dialog.py
@@ -2317,6 +3093,15 @@ msgctxt "audio_mark_played_in_list_label"
 msgid "&Mark audios as played in chats and announce it to the screen reader"
 msgstr "&تحديد الصوتيات كمُشغّلة في الدردشات وإعلانها لقارئ الشاشة"
 
+#: translations/en-US/LC_MESSAGES/winzapp.po client/core/sound_system.py
+msgctxt "audio_no_device_started_silent"
+msgid ""
+"No working playback device was found. WinZapp started without sound. "
+"Reconnect a device and restart WinZapp, or choose one in Settings, Audio."
+msgstr ""
+"لم يُعثر على جهاز تشغيل يعمل. بدأ WinZapp بدون صوت. أعد توصيل جهاز ثم أعد "
+"تشغيل WinZapp، أو اختر جهازًا من الإعدادات، الصوت."
+
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
 msgctxt "audio_output_device_label"
@@ -2743,6 +3528,93 @@ msgstr "نع&م"
 msgctxt "call_answer_hotkey_label"
 msgid "Global hotkey to answer an incoming call from any window"
 msgstr "مفتاح اختصار عالمي للرد على مكالمة واردة من أي نافذة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "call_captions_busy"
+msgid ""
+"The local transcription is busy with a message or a dictation. Try again in "
+"a moment."
+msgstr "التفريغ النصي المحلي مشغول برسالة أو بإملاء. حاول مرة أخرى بعد قليل."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/main_window/call_captions.py
+msgctxt "call_captions_button"
+msgid "Live &captions"
+msgstr "ال&تفريغ النصي الحي"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_captions_window.py
+msgctxt "call_captions_empty"
+msgid "There are no captions yet."
+msgstr "لا يوجد تفريغ نصي بعد."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/main_window/call_captions.py
+msgctxt "call_captions_failed"
+msgid "Live captions stopped because the transcription failed."
+msgstr "توقف التفريغ النصي الحي لأن التفريغ النصي فشل."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_captions_window.py
+msgctxt "call_captions_list_label"
+msgid "Cap&tions"
+msgstr "ال&تفريغ"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "call_captions_no_call"
+msgid "Live captions are only available during a call."
+msgstr "التفريغ النصي الحي متاح أثناء المكالمة فقط."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "call_captions_protected"
+msgid "Live captions turned themselves off to protect the call audio."
+msgstr "أوقف التفريغ النصي الحي نفسه لحماية صوت المكالمة."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_captions_window.py
+msgctxt "call_captions_speak"
+msgid "Speak the captions a&loud"
+msgstr "قراءة التفريغ النصي بصوت &عالٍ"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/main_window/call_captions.py
+msgctxt "call_captions_started"
+msgid ""
+"Live captions on. Press the Live captions command again to move to them."
+msgstr ""
+"تم تشغيل التفريغ النصي الحي. اضغط أمر التفريغ النصي الحي مرة أخرى للانتقال "
+"إليه."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/main_window/call_captions.py
+#, python-brace-format
+msgctxt "call_captions_status_dropped"
+msgid "{count} phrases were skipped to keep up with the call."
+msgstr "تم تخطي {count} جملة لمواكبة المكالمة."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "call_captions_status_ended"
+msgid "The call ended. The captions stay here until you close this window."
+msgstr "انتهت المكالمة. يبقى التفريغ النصي هنا حتى تغلق هذه النافذة."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_captions_window.py
+msgctxt "call_captions_status_listening"
+msgid "Listening to the call. Each phrase appears here when it is complete."
+msgstr "جارٍ الاستماع إلى المكالمة. تظهر كل جملة هنا عند اكتمالها."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "call_captions_status_stopped"
+msgid ""
+"Live captions are off. The captions stay here until you close this window."
+msgstr "التفريغ النصي الحي متوقف. يبقى التفريغ هنا حتى تغلق هذه النافذة."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/main_window/call_captions.py
+msgctxt "call_captions_stopped"
+msgid "Live captions off."
+msgstr "تم إيقاف التفريغ النصي الحي."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_captions_window.py
+msgctxt "call_captions_title"
+msgid "Live captions"
+msgstr "التفريغ النصي الحي"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/main_window/call_desktop_audio.py
@@ -3592,6 +4464,24 @@ msgstr "ال&مكالمات"
 msgctxt "calls_nav"
 msgid "Calls alt+6"
 msgstr "المكالمات alt+6"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_audio_options.py
+msgctxt "calls_neural_noise_download_prompt"
+msgid ""
+"The neural noise reduction model has not been downloaded yet. Until it is, "
+"calls use the standard noise reduction."
+msgstr ""
+"لم يتم تنزيل نموذج تقليل الضوضاء العصبي بعد. وإلى أن يتم ذلك، تستخدم "
+"المكالمات تقليل الضوضاء العادي."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po client/main_window/calls.py
+msgctxt "calls_neural_noise_suppression_label"
+msgid ""
+"Enable neural microphone noise reduction during the call (needs the "
+"downloaded model; uses more processor)"
+msgstr ""
+"تمكين تقليل الضوضاء العصبي للميكروفون أثناء المكالمة (يتطلب النموذج الذي تم "
+"تنزيله ويستهلك المزيد من المعالج)"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po client/main_window/calls.py
 msgctxt "calls_noise_suppression_label"
@@ -5271,11 +6161,13 @@ msgstr "مسح الدردشات المحددة"
 #: translations/en-US/LC_MESSAGES/winzapp.po client/account_ui.py
 #: client/main.py client/main_window/window_chrome.py client/status_panel.py
 #: client/status_tab/status_composer.py client/status_tab/status_dialogs.py
+#: client/ui/call_captions_window.py
 #: client/ui/conversation_panel/message_data.py
 #: client/ui/conversation_panel/message_menu.py
 #: client/ui/dialogs/call_participants.py
 #: client/ui/dialogs/channel_insights_dialog.py
 #: client/ui/dialogs/community_comments.py client/ui/dialogs/error_details.py
+#: client/ui/dialogs/history_search.py
 #: client/ui/dialogs/media_cleanup_dialog.py
 #: client/ui/dialogs/neteq_component_dialog.py
 #: client/ui/dialogs/new_conversation.py
@@ -6952,6 +7844,7 @@ msgstr "%m/%d/%Y"
 #: translations/en-US/LC_MESSAGES/winzapp.po client/core/events.py
 #: client/core/locale_format.py client/main_window/chat_events.py
 #: client/main_window/chat_list.py client/main_window/whats_new_since.py
+#: client/ui/conversation_panel/ai_writing.py
 #: client/ui/conversation_panel/bulk_messages.py
 #: client/ui/conversation_panel/bulk_transcription.py
 #: client/ui/conversation_panel/formatting.py
@@ -7224,6 +8117,72 @@ msgid ""
 "Your device has been disconnected from the WhatsApp account. Please connect "
 "again."
 msgstr "تم فصل جهازك عن حساب واتساب. يرجى الاتصال مرة أخرى."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "dictation_cancelled"
+msgid "Dictation cancelled."
+msgstr "تم إلغاء الإملاء."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/dictation.py
+#, python-brace-format
+msgctxt "dictation_inserted"
+msgid "Dictated: {text}"
+msgstr "تم إملاء: {text}"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/dictation.py
+#, python-brace-format
+msgctxt "dictation_inserted_long"
+msgid "Dictated, {count} characters, starting with: {text}"
+msgstr "تم إملاء {count} حرفًا، تبدأ بـ: {text}"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "dictation_menu_start"
+msgid "Dictate message"
+msgstr "إملاء رسالة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "dictation_menu_stop"
+msgid "Stop dictation"
+msgstr "إيقاف الإملاء"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "dictation_no_speech"
+msgid "No speech was heard, so nothing was inserted."
+msgstr "لم يُسمع أي كلام، لذا لم يُدرج شيء."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "dictation_not_inserted"
+msgid ""
+"The dictated text was not inserted, because the conversation changed or its "
+"field cannot take text."
+msgstr "لم يُدرج النص المُملى لأن المحادثة تغيّرت أو لأن الحقل لا يقبل النص."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "dictation_refused_call"
+msgid ""
+"Dictation is not available during a call, because the call is using the "
+"microphone."
+msgstr "الإملاء غير متاح أثناء مكالمة، لأن المكالمة تستخدم الميكروفون."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "dictation_refused_recording"
+msgid ""
+"Dictation is not available while a recording is in progress. Finish or "
+"discard the recording first."
+msgstr "الإملاء غير متاح أثناء وجود تسجيل جارٍ. أنهِ التسجيل أو تجاهله أولًا."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "dictation_refused_voice_recording"
+msgid ""
+"A recording cannot start while you are dictating. Stop the dictation first."
+msgstr "لا يمكن بدء تسجيل أثناء الإملاء. أوقف الإملاء أولًا."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "dictation_transcribing"
+msgid "Transcribing the dictation on this computer..."
+msgstr "جارٍ تفريغ الإملاء نصيًا على هذا الكمبيوتر..."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po client/status_panel.py
 #: client/status_tab/status_voice.py client/ui/conversations.py
@@ -7947,6 +8906,18 @@ msgstr "{count} ملف/ملفات محددة"
 msgctxt "filters_cleared"
 msgid "Filters cleared"
 msgstr "تم مسح عوامل التصفية"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/message_menu.py
+msgctxt "focused_message_actions"
+msgid "Apply action to the focused message"
+msgstr "تطبيق إجراء على الرسالة المركزة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po client/main_window/font_scale.py
+#, python-brace-format
+msgctxt "font_scale_announce"
+msgid "Font {percent}%"
+msgstr "الخط {percent}%"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po client/updater.py
 #, python-brace-format
@@ -8956,6 +9927,88 @@ msgid "The usage guide could not be opened."
 msgstr "لم يمكن فتح دليل الاستخدام."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+msgctxt "history_search_button"
+msgid "Searc&h"
+msgstr "ب&حث"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+msgctxt "history_search_empty_query"
+msgid "Type what to search for."
+msgstr "اكتب ما تريد البحث عنه."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+msgctxt "history_search_failed"
+msgid "The search could not be completed."
+msgstr "تعذر إكمال البحث."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+#, python-brace-format
+msgctxt "history_search_found"
+msgid "Results: {count}"
+msgstr "النتائج: {count}"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+#, python-brace-format
+msgctxt "history_search_found_limit"
+msgid "Results: {count}. This is the limit; narrow the search to see others."
+msgstr "النتائج: {count}. هذا هو الحد؛ ضيّق البحث لرؤية المزيد."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+msgctxt "history_search_label"
+msgid "&Search text"
+msgstr "نص ال&بحث"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+msgctxt "history_search_none"
+msgid "No messages found."
+msgstr "لم يتم العثور على رسائل."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+msgctxt "history_search_results"
+msgid "&Results"
+msgstr "&النتائج"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+#, python-brace-format
+msgctxt "history_search_row"
+msgid "{chat} — {sender} — {date} — {text}"
+msgstr "{chat} — {sender} — {date} — {text}"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+msgctxt "history_search_searching"
+msgid "Searching..."
+msgstr "جاري البحث..."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+msgctxt "history_search_stop"
+msgid "Sto&p"
+msgstr "إ&يقاف"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+#, python-brace-format
+msgctxt "history_search_stopped"
+msgid "Search stopped. Results so far: {count}."
+msgstr "تم إيقاف البحث. النتائج حتى الآن: {count}."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/history_search.py
+msgctxt "history_search_title"
+msgid "Search all conversations"
+msgstr "البحث في جميع الدردشات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "history_transfer_done"
 msgid "The phone has finished sending the message history."
 msgstr "انتهى الهاتف من إرسال سجل الرسائل."
@@ -9651,7 +10704,6 @@ msgstr "عيّن المحدد كغير مقروء"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/conversation_panel/chat_list_selection.py
-#: client/ui/conversation_panel/message_menu.py
 msgctxt "mass_actions"
 msgid "Bulk actions"
 msgstr "إجراءات جماعية"
@@ -9747,6 +10799,11 @@ msgstr ""
 "جيجابايت."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "media_jump_original"
+msgid "Go to original message"
+msgstr "انتقال إلى الرسالة الأصلية"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
 msgctxt "media_max_days_label"
 msgid "Do&wnload media from up to (days): 0 = unlimited"
@@ -9757,6 +10814,11 @@ msgstr "تنزيل الوسائط من &حتى (أيام): 0 = غير محدود
 msgctxt "media_max_mb_label"
 msgid "&Download media up to a maximum of (MB): 0 = unlimited"
 msgstr "تنزيل الوسائط بحد أقص&ى (ميجابايت): 0 = غير محدود"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "media_search_submit"
+msgid "Search media by name, sender or link (press Enter)"
+msgstr "البحث في الوسائط بالاسم أو المرسل أو الرابط (اضغط Enter)"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po client/main_window/sending.py
 #, python-brace-format
@@ -9958,6 +11020,12 @@ msgstr "دليل الاستخدام"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/main_window/window_chrome.py
+msgctxt "menu_history_search"
+msgid "Search all conversations"
+msgstr "البحث في جميع الدردشات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/main_window/window_chrome.py
 msgctxt "menu_import_settings"
 msgid "&Import settings..."
 msgstr "استيراد ا&لإعدادات…"
@@ -9973,6 +11041,12 @@ msgstr "تثبيت التحديث الم&نزَّل"
 msgctxt "menu_mark_all_read"
 msgid "Mark all chats as read"
 msgstr "تعيين جميع الدردشات كمقروءة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/main_window/window_chrome.py
+msgctxt "menu_merge_account_copy"
+msgid "Merge messages from another copy..."
+msgstr "دمج الرسائل من نسخة أخرى..."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/main_window/window_chrome.py
@@ -10149,15 +11223,6 @@ msgctxt "meta_ai_terms_checkbox"
 msgid "I have read and accept Meta AI's terms of service"
 msgstr "لقد قرأت وأقبل شروط خدمة Meta AI"
 
-#: translations/en-US/LC_MESSAGES/winzapp.po client/main_window/sending.py
-msgctxt "meta_ai_terms_failed"
-msgid ""
-"WinZapp could not record the acceptance of Meta AI's terms. Accept them in "
-"WhatsApp on your phone, then try again."
-msgstr ""
-"لم يمكن لـ WinZapp تسجيل قبول شروط خدمة Meta AI. اقبلها في واتساب على هاتفك،"
-" ثم حاول مرة أخرى."
-
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/meta_ai_terms.py
 msgctxt "meta_ai_terms_link"
@@ -10176,7 +11241,7 @@ msgstr ""
 "اقرأها باستخدام الرابط أدناه، ثم ضع علامة في المربع لقبولها لهذا الحساب في "
 "واتساب."
 
-#: translations/en-US/LC_MESSAGES/winzapp.po client/main_window/sending.py
+#: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/meta_ai_terms.py
 msgctxt "meta_ai_terms_title"
 msgid "Meta AI terms of service"
@@ -10199,6 +11264,12 @@ msgstr "دقائق"
 msgctxt "most_used_reactions"
 msgid "Most used reactions"
 msgstr "الأكثر استخدامًا من الردود"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/message_menu.py
+msgctxt "move_return_mark"
+msgid "Move bookmark 0 to this message"
+msgstr "نقل العلامة 0 إلى هذه الرسالة"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/conversation_panel/message_menu.py
@@ -12029,11 +13100,15 @@ msgid ""
 "\n"
 "Use a copy of it here, without linking WhatsApp again? Nothing in the installed WinZapp is changed.\n"
 "\n"
+"Messages sent or received in one copy do not appear in the other by themselves. To bring them across, use File > Merge messages from another copy, or accept the offer WinZapp makes when this copy starts.\n"
+"\n"
 "Both copies are the same linked device: never open them at the same time. Choose No to link a new device."
 msgstr ""
 "لا يحتوي WinZapp المحمول هذا على حساب بعد. يحتوي WinZapp المثبت على هذا الحاسوب على: {accounts}.\n"
 "\n"
 "هل تريد استخدام نسخة منه هنا دون ربط واتساب مرة أخرى؟ لن يتغير أي شيء في WinZapp المثبت.\n"
+"\n"
+"الرسائل التي ترسلها أو تستقبلها في إحدى النسختين لا تظهر في الأخرى من تلقاء نفسها. لنقلها، استخدم ملف > دمج الرسائل من نسخة أخرى، أو اقبل العرض الذي يقدمه WinZapp عند بدء هذه النسخة.\n"
 "\n"
 "النسختان هما الجهاز المرتبط نفسه: لا تفتحهما معًا أبدًا. اختر لا لربط جهاز جديد."
 
@@ -12055,6 +13130,7 @@ msgid "Online"
 msgstr "متصل بالإنترنت"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po client/main_window/chat_events.py
+#: client/main_window/presence_watch.py
 msgctxt "presence_unavailable"
 msgid "No presence information available"
 msgstr "لا تتوفر معلومات الحضور"
@@ -13241,6 +14317,57 @@ msgctxt "self_chat_name"
 msgid "Me (messages to myself)"
 msgstr "أنا (رسائل إلى نفسي)"
 
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/semantic_jump.py
+#, python-brace-format
+msgctxt "semantic_jump_found"
+msgid "{kind}: {position} of {total}."
+msgstr "{kind}: {position} من {total}."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "semantic_jump_no_next"
+msgid "No more after this one: {kind}."
+msgstr "لا يوجد المزيد بعد هذا: {kind}."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "semantic_jump_no_previous"
+msgid "None before this one: {kind}."
+msgstr "لا يوجد شيء قبل هذا: {kind}."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/semantic_jump.py
+#, python-brace-format
+msgctxt "semantic_jump_none"
+msgid "Nothing found in this conversation: {kind}."
+msgstr "لم يتم العثور على شيء في هذه المحادثة: {kind}."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "semantic_kind_audio"
+msgid "Unplayed voice message"
+msgstr "رسالة صوتية غير مشغلة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "semantic_kind_document"
+msgid "Document"
+msgstr "مستند"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "semantic_kind_link"
+msgid "Link"
+msgstr "رابط"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "semantic_kind_media"
+msgid "Photo, video or sticker"
+msgstr "صورة أو فيديو أو ملصق"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "semantic_kind_poll"
+msgid "Poll"
+msgstr "استطلاع"
+
 #: translations/en-US/LC_MESSAGES/winzapp.po client/ui/conversations.py
 #: client/ui/dialogs/attach_contact_dialog.py
 #: client/ui/dialogs/new_poll_dialog.py
@@ -13450,6 +14577,316 @@ msgstr "ctrl+comma"
 msgctxt "settings_title"
 msgid "WinZapp | Settings"
 msgstr "WinZapp | الإعدادات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_ai_ask"
+msgid "Ask"
+msgstr "اسأل"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_ai_describe_image_menu"
+msgid "Describe"
+msgstr "وصف"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_archive_chat"
+msgid "Archive chat"
+msgstr "أرشف الدردشة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_archive_selected_chats"
+msgid "Archive selected chats"
+msgstr "أرشفة الدردشات المحددة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_block_contact"
+msgid "Block"
+msgstr "حظر"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_call_answer_hotkey_label"
+msgid "Global hotkey to answer an incoming call from any window"
+msgstr "مفتاح اختصار عالمي للرد على مكالمة واردة من أي نافذة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_call_end_hotkey_label"
+msgid "Global hotkey to reject an incoming call or end the call in progress"
+msgstr "مفتاح اختصار عالمي لرفض مكالمة واردة أو إنهاء المكالمة الجارية"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_calls_create_call_link_button"
+msgid "Create call link"
+msgstr "إنشاء رابط مكالمة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_clear_chat"
+msgid "Clear chat"
+msgstr "مسح الدردشة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_clear_selected_chats"
+msgid "Clear selected chats"
+msgstr "مسح الدردشات المحددة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_close"
+msgid "Close"
+msgstr "إغلاق"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_conversation_data"
+msgid "Chat info"
+msgstr "معلومات الدردشة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_copy_link"
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_delete_chat"
+msgid "Delete chat"
+msgstr "حذف الدردشة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_delete_selected_chats"
+msgid "Delete selected chats"
+msgstr "حذف الدردشات المحددة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_discard_voice_message"
+msgid "Discard voice message"
+msgstr "تجاهل الرسالة الصوتية"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_dismiss_mention_suggestions"
+msgid "Close"
+msgstr "إغلاق"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_emoji_picker_insert"
+msgid "Insert"
+msgstr "إدراج"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_emoji_picker_title"
+msgid "Select emoji"
+msgstr "اختر رمزًا تعبيريًا"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_global_hotkey_label"
+msgid "Global hotkey to open WinZapp or hide it to the system tray"
+msgstr "مفتاح اختصار عالمي لفتح WinZapp أو إخفائه إلى منطقة الإشعارات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_incoming_call_answer_button"
+msgid "Answer"
+msgstr "الرد"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_incoming_call_answer_with_video_button"
+msgid "Answer with video"
+msgstr "الرد مع الفيديو"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_incoming_call_answer_without_video_button"
+msgid "Answer without video"
+msgstr "الرد بدون فيديو"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_incoming_call_close_button"
+msgid "Close window"
+msgstr "إغلاق النافذة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_incoming_call_reject_button"
+msgid "Reject"
+msgstr "رفض"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_incoming_call_silence_button"
+msgid "Silence alert"
+msgstr "إسكات التنبيه"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_lock_chat"
+msgid "Lock chat"
+msgstr "قفل الدردشة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_media_viewer_seek_back"
+msgid "Back 10 seconds"
+msgstr "الرجوع 10 ثوانٍ"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_media_viewer_seek_forward"
+msgid "Forward 10 seconds"
+msgstr "تقديم 10 ثوانٍ"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_menu_disconnect"
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_menu_exit"
+msgid "Exit"
+msgstr "إنهاء"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_menu_history_search"
+msgid "Search all conversations"
+msgstr "البحث في جميع الدردشات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_menu_mark_all_read"
+msgid "Mark all chats as read"
+msgstr "تعيين جميع الدردشات كمقروءة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_menu_resync_all"
+msgid "Resync all chats"
+msgstr "إعادة مزامنة جميع الدردشات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_menu_resync_conversation"
+msgid "Resync this chat"
+msgstr "إعادة مزامنة هذه الدردشة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_menu_sync_media"
+msgid "Download media"
+msgstr "تنزيل الوسائط"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_messages"
+msgid "Messages"
+msgstr "الرسائل"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_move_return_mark"
+msgid "Move bookmark 0 to this message"
+msgstr "نقل العلامة 0 إلى هذه الرسالة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_mute_chat"
+msgid "Mute"
+msgstr "كتم"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_open"
+msgid "Open"
+msgstr "افتح"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_open_link"
+msgid "Open"
+msgstr "افتح"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_open_mention"
+msgid "Open"
+msgstr "افتح"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_pause_recording"
+msgid "Pause recording"
+msgstr "إيقاف التسجيل مؤقتًا"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_pin_chat"
+msgid "Pin chat"
+msgstr "تثبيت الدردشة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_play_recorded_audio"
+msgid "Play recorded audio"
+msgstr "تشغيل الصوت المسجل"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_quick_chat_assign_shortcut"
+msgid "Assign the focused chat to a quick number"
+msgstr "تعيين الدردشة المحددة لرقم سريع"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_quick_chat_open_shortcut"
+msgid "Open an assigned quick chat"
+msgstr "فتح دردشة سريعة معيّنة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_recent_reactions"
+msgid "Recent reactions:"
+msgstr "ردود الفعل الحديثة:"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_search_conversations"
+msgid "Search chats"
+msgstr "البحث في الدردشات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_send_message"
+msgid "Send message"
+msgstr "إرسال رسالة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_show_in_folder"
+msgid "Show in folder"
+msgstr "إظهار في المجلد"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_status_copy_text"
+msgid "Copy status text"
+msgstr "نسخ نص الحالة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_status_refresh"
+msgid "Refresh status"
+msgstr "تحديث الحالة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_status_reply_send"
+msgid "Send reply"
+msgstr "إرسال الرد"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_translation_message"
+msgid "Translate message"
+msgstr "ترجمة الرسالة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_tray_offline_mode"
+msgid "Offline mode"
+msgstr "وضع عدم الاتصال"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_type_message"
+msgid "Type a message to"
+msgstr "اكتب رسالة إلى"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_unarchive_chat"
+msgid "Unarchive chat"
+msgstr "إلغاء أرشفة الدردشة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_unarchive_selected_chats"
+msgid "Unarchive selected chats"
+msgstr "إلغاء أرشفة الدردشات المحددة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_unlock_selected_chats"
+msgid "Unlock selected chats"
+msgstr "إلغاء قفل الدردشات المحددة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_video_call_button"
+msgid "Video call"
+msgstr "مكالمة فيديو"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_action_voice_call_button"
+msgid "Voice call"
+msgstr "مكالمة صوتية"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "shortcut_alt0_starred_label"
@@ -13780,6 +15217,12 @@ msgstr ""
 msgctxt "shortcut_bulk_unread_chats_label"
 msgid "Ctrl+Alt+Shift+U: mark the selected chats as unread"
 msgstr "Ctrl+Alt+Shift+U: تحديد الدردشات المحددة كغير مقروءة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_call_captions_label"
+msgid "Ctrl+Shift+X: live captions of the call (press again to move to them)"
+msgstr ""
+"Ctrl+Shift+X: التفريغ النصي الحي للمكالمة (اضغط مرة أخرى للانتقال إليه)"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/shortcuts_dialog.py
@@ -14206,6 +15649,16 @@ msgstr ""
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_dictate_label"
+msgid ""
+"Ctrl+Shift+J: dictate into the message field (press to start, press again to"
+" stop and insert the text)"
+msgstr ""
+"Ctrl+Shift+J: الإملاء الصوتي في حقل الرسالة (اضغط للبدء، واضغط مرة أخرى "
+"للإيقاف وإدراج النص)"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
 msgctxt "shortcut_esc_ctrl_w_label"
 msgid ""
 "Esc / Ctrl+W: close chat. With messages selected, the first Esc only "
@@ -14253,9 +15706,90 @@ msgid "Alt+Shift+U: show unread chats"
 msgstr "Alt+Shift+U: إظهار الدردشات غير المقروءة"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_font_bigger_label"
+msgid "Ctrl+=: increase the font size"
+msgstr "Ctrl+=: تكبير حجم الخط"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_font_reset_label"
+msgid "Ctrl+Shift+Z: restore the default font size"
+msgstr "Ctrl+Shift+Z: استعادة حجم الخط الافتراضي"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "shortcut_font_smaller_label"
+msgid "Ctrl+-: decrease the font size"
+msgstr "Ctrl+-: تصغير حجم الخط"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_history_search_label"
+msgid "Ctrl+Shift+G: search all conversations"
+msgstr "Ctrl+Shift+G: البحث في جميع الدردشات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "shortcut_insert_mention"
 msgid "Insert the selected mention"
 msgstr "إدراج الإشارة المحددة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_jump_audio_next_label"
+msgid "Alt+F5: jump to the next message: unplayed voice"
+msgstr "Alt+F5: الانتقال إلى الرسالة التالية: رسالة صوتية غير مشغلة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_jump_audio_prev_label"
+msgid "Alt+Shift+F5: jump to the previous message: unplayed voice"
+msgstr "Alt+Shift+F5: الانتقال إلى الرسالة السابقة: رسالة صوتية غير مشغلة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_jump_document_next_label"
+msgid "Alt+F7: jump to the next message: document"
+msgstr "Alt+F7: الانتقال إلى الرسالة التالية: مستند"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_jump_document_prev_label"
+msgid "Alt+Shift+F7: jump to the previous message: document"
+msgstr "Alt+Shift+F7: الانتقال إلى الرسالة السابقة: مستند"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_jump_link_next_label"
+msgid "Alt+F9: jump to the next message: link"
+msgstr "Alt+F9: الانتقال إلى الرسالة التالية: رابط"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_jump_link_prev_label"
+msgid "Alt+Shift+F9: jump to the previous message: link"
+msgstr "Alt+Shift+F9: الانتقال إلى الرسالة السابقة: رابط"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_jump_media_next_label"
+msgid "Alt+F6: jump to the next message: photo, video or sticker"
+msgstr "Alt+F6: الانتقال إلى الرسالة التالية: صورة أو فيديو أو ملصق"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_jump_media_prev_label"
+msgid "Alt+Shift+F6: jump to the previous message: photo, video or sticker"
+msgstr "Alt+Shift+F6: الانتقال إلى الرسالة السابقة: صورة أو فيديو أو ملصق"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_jump_poll_next_label"
+msgid "Alt+F8: jump to the next message: poll"
+msgstr "Alt+F8: الانتقال إلى الرسالة التالية: استطلاع"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/shortcuts_dialog.py
+msgctxt "shortcut_jump_poll_prev_label"
+msgid "Alt+Shift+F8: jump to the previous message: poll"
+msgstr "Alt+Shift+F8: الانتقال إلى الرسالة السابقة: استطلاع"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "shortcut_key_alt"
@@ -15440,6 +16974,7 @@ msgid "No starred message matches the search."
 msgstr "لا توجد رسالة مميزة تطابق البحث."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po client/core/starred_list.py
+#: client/ui/dialogs/history_search.py
 msgctxt "starred_no_text"
 msgid "(no text)"
 msgstr "(بدون نص)"
@@ -15451,7 +16986,7 @@ msgstr "لا توجد رسائل مميزة."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/conversation_starred_tab.py
-#: client/ui/dialogs/starred_messages.py
+#: client/ui/dialogs/history_search.py client/ui/dialogs/starred_messages.py
 msgctxt "starred_open"
 msgid "&Open in the conversation"
 msgstr "&فتح في المحادثة"
@@ -15556,6 +17091,17 @@ msgid ""
 msgstr ""
 "لم يمكن لـ WinZapp فتح الحساب المطلوب ({account}): غير موجود، أو مؤرشف، أو "
 "جاري حذفه."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "startup_origin_copy_running"
+msgid ""
+"This account was copied from another WinZapp that is open now. Both are the "
+"same device for WhatsApp, and running them together can lose messages. Close"
+" the other WinZapp, then open this one again."
+msgstr ""
+"تم نسخ هذا الحساب من WinZapp آخر مفتوح الآن. كلاهما جهاز واحد في واتساب، "
+"وتشغيلهما معًا قد يؤدي إلى فقدان رسائل. أغلق WinZapp الآخر ثم افتح هذا مرة "
+"أخرى."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "startup_update_in_progress"
@@ -15993,18 +17539,28 @@ msgid "Viewed"
 msgstr "مُشاهد"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
-#: client/core/notification_manager.py client/main_window/chat_list.py
-#: client/status_tab/status_rules.py
+#: client/core/notification_manager.py client/status_tab/status_rules.py
 #: client/ui/conversation_panel/message_rendering.py
 msgctxt "sticker"
 msgid "sticker"
 msgstr "ملصق"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "sticker_with_sound"
+msgid "sticker with sound"
+msgstr "ملصق بصوت"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po client/status_tab/status_voice.py
 #: client/ui/conversation_panel/voice_recording.py client/ui/conversations.py
 msgctxt "stop_recorded_audio_playback"
 msgid "Stop playback"
 msgstr "إيقاف التشغيل"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/chat_menu.py
+msgctxt "stop_watch_contact"
+msgid "Stop announcing this contact’s online status"
+msgstr "إيقاف إعلان تغيّر حالة اتصال جهة الاتصال هذه"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/storage_presentation.py
@@ -18286,7 +19842,7 @@ msgstr ""
 "تم حذف الرسالة للجميع بينما كانت تُفرَّغ نصيًا، لذا تم التخلص من التفريغ "
 "النصي."
 
-#: translations/en-US/LC_MESSAGES/winzapp.po
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_audio_options.py
 #: client/ui/dialogs/neteq_component_dialog.py
 #: client/ui/dialogs/noise_model_section.py
 #: client/ui/dialogs/noise_reducer_dialog.py
@@ -19752,7 +21308,7 @@ msgctxt "transcription_result_copied"
 msgid "Transcription copied."
 msgstr "تم نسخ التفريغ النصي."
 
-#: translations/en-US/LC_MESSAGES/winzapp.po
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_captions_window.py
 #: client/ui/dialogs/transcription_result.py
 msgctxt "transcription_result_copy"
 msgid "C&opy"
@@ -19780,13 +21336,13 @@ msgctxt "transcription_result_notes_label"
 msgid "&Warnings"
 msgstr "&تحذيرات"
 
-#: translations/en-US/LC_MESSAGES/winzapp.po
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_captions_window.py
 #: client/ui/dialogs/transcription_result.py
 msgctxt "transcription_result_save"
 msgid "&Save..."
 msgstr "&احفظ…"
 
-#: translations/en-US/LC_MESSAGES/winzapp.po
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_captions_window.py
 #: client/ui/dialogs/transcription_result.py
 msgctxt "transcription_result_saved"
 msgid "Transcription saved."
@@ -19930,7 +21486,6 @@ msgstr ""
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/status_tab/my_status_transcription.py
 #: client/status_tab/status_transcription.py
-#: client/ui/conversation_panel/message_rendering.py
 msgctxt "transcription_row_label"
 msgid "transcription"
 msgstr "التفريغ النصي"
@@ -19971,13 +21526,13 @@ msgctxt "transcription_save_default_name"
 msgid "Transcription - {name}"
 msgstr "تفريغ نصي - {name}"
 
-#: translations/en-US/LC_MESSAGES/winzapp.po
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_captions_window.py
 #: client/ui/dialogs/transcription_result.py
 msgctxt "transcription_save_title"
 msgid "Save transcription"
 msgstr "حفظ التفريغ النصي"
 
-#: translations/en-US/LC_MESSAGES/winzapp.po
+#: translations/en-US/LC_MESSAGES/winzapp.po client/ui/call_captions_window.py
 #: client/ui/dialogs/transcription_result.py
 msgctxt "transcription_save_wildcard"
 msgid "Text files (*.txt)|*.txt"
@@ -20014,6 +21569,43 @@ msgstr "تفريغ نصي محفوظ، تم إعداده في {when}."
 msgctxt "transcription_saved_opened_no_model_backend"
 msgid "Saved transcription, made on {when} with {backend}."
 msgstr "تفريغ نصي محفوظ، تم إعداده في {when} باستخدام {backend}."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "transcription_segments_copied"
+msgid "Copied with times."
+msgstr "تم النسخ مع الأوقات."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/transcription_segments.py
+msgctxt "transcription_segments_copy"
+msgid "Copy with times"
+msgstr "نسخ مع الأوقات"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/transcription_segments.py
+msgctxt "transcription_segments_label"
+msgid "Moments of the recording (time and text)"
+msgstr "لحظات التسجيل (الوقت والنص)"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/transcription_segments.py
+msgctxt "transcription_segments_listen"
+msgid "Listen from here"
+msgstr "استمع من هنا"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "transcription_segments_play_first"
+msgid ""
+"To jump to a moment, first play this voice message, then choose Listen from "
+"here."
+msgstr ""
+"للانتقال إلى لحظة، شغّل هذه الرسالة الصوتية أولًا، ثم اختر استمع من هنا."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "transcription_segments_playing"
+msgid "Playing from {time}."
+msgstr "التشغيل من {time}."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "transcription_size_accurate"
@@ -20168,6 +21760,16 @@ msgstr ""
 msgctxt "transcription_view"
 msgid "View transcription"
 msgstr "عرض التفريغ النصي"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/transcription_options.py
+msgctxt "transcription_vocabulary_label"
+msgid ""
+"&Vocabulary: names and terms to expect, one per line (stays on this "
+"computer):"
+msgstr ""
+"ال&مفردات: الأسماء والمصطلحات المتوقعة، واحد في كل سطر (تبقى على هذا "
+"الكمبيوتر):"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "transcription_whisper_cpp_actions_group"
@@ -20431,9 +22033,31 @@ msgid "Show the translation in a separate window"
 msgstr "عرض الترجمة في نافذة مستقلة"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "translation_fallback_consent"
+msgid ""
+"Could not translate this message with {failed}.\n"
+"\n"
+"{reason}\n"
+"\n"
+"Send its text to {provider} instead? WinZapp remembers your choice for translating text outside locked chats."
+msgstr ""
+"تعذّرت ترجمة هذه الرسالة باستخدام {failed}.\n"
+"\n"
+"{reason}\n"
+"\n"
+"هل تريد إرسال نصها إلى {provider} بدلًا من ذلك؟ يتذكّر WinZapp اختيارك لترجمة النصوص خارج الدردشات المقفلة."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "translation_get_models"
 msgid "&Get models"
 msgstr "&جلب النماذج"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/message_menu.py
+msgctxt "translation_inline_message"
+msgid "Translate in the message row"
+msgstr "الترجمة في سطر الرسالة"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "translation_key"
@@ -20812,16 +22436,16 @@ msgstr "تشغيل ال&رسائل الصوتية تلقائيًا بالتسل�
 #: client/ui/dialogs/settings_dialog.py
 msgctxt "ui_away_enabled"
 msgid ""
-"Consider me a&way after a period without using WinZapp: show me offline and "
+"Consider &me away after a period without using WinZapp: show me offline and "
 "stop marking messages as read"
 msgstr ""
-"&اعتبرني غائبًا بعد فترة من عدم استخدام WinZapp: أظهرني غير متصل وتوقف عن "
+"اعتبرني غائبًا بعد فترة &من عدم استخدام WinZapp: أظهرني غير متصل وتوقف عن "
 "تعيين الرسائل كمقروءة"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
 msgctxt "ui_away_minutes_label"
-msgid "&Minutes without using WinZapp before I am away:"
+msgid "Minutes without using WinZapp &before I am away:"
 msgstr "الدقائق دون استخدام &WinZapp قبل أن أصبح غائبًا:"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
@@ -20937,6 +22561,18 @@ msgstr "&حقل الرسالة (الافتراضي)"
 msgctxt "ui_focus_unread_or_last"
 msgid "Unread &message indicator or last message"
 msgstr "مؤشر الرسالة غير المقروءة أو آخر رسال&ة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/font_scale_options.py
+msgctxt "ui_font_scale_default"
+msgid "Default"
+msgstr "الافتراضي"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/font_scale_options.py
+msgctxt "ui_font_scale_label"
+msgid "Font si&ze:"
+msgstr "حجم ال&خط:"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
@@ -21089,6 +22725,29 @@ msgid "Unread separator or last message"
 msgstr "فاصل الرسائل غير المقروءة أو آخر رسالة"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ui_message_reading_profile_concise"
+msgid ""
+"Concise: leave out the sender and the time when they repeat the previous "
+"message's"
+msgstr "موجز: حذف المرسل والوقت عندما يتكرران من الرسالة السابقة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ui_message_reading_profile_content_first"
+msgid "Content first: the message, then sender, time and status"
+msgstr "المحتوى أولًا: الرسالة، ثم المرسل والوقت والحالة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "ui_message_reading_profile_default"
+msgid "Default: sender, message, time and status"
+msgstr "الافتراضي: المرسل، ثم الرسالة، ثم الوقت والحالة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/message_reading_options.py
+msgctxt "ui_message_reading_profile_label"
+msgid "Customi&ze how each message row is read"
+msgstr "&شكل قراءة كل رسالة في القائمة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
 msgctxt "ui_messages_button"
 msgid "&Messages"
@@ -21123,6 +22782,18 @@ msgstr "تنقل الصفحات في الرسائل"
 msgctxt "ui_page_up_down_step_label"
 msgid "Messages to jump forward/backward with Page Up and Page Down:"
 msgstr "رسائل للقفز إلى الأمام/الخلف باستخدام Page Up و Page Down:"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
+msgctxt "ui_pause_voice_on_record"
+msgid "Pa&use the playing voice message when recording a new one"
+msgstr "إ&يقاف الرسالة الصوتية مؤقتًا عند بدء تسجيل رسالة جديدة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
+msgctxt "ui_persist_message_drafts"
+msgid "Keep unsent te&xt as encrypted drafts after restarting WinZapp"
+msgstr "الاحتفاظ بالمسودات المشفرة بعد إ&غلاق WinZapp"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
@@ -21268,6 +22939,16 @@ msgstr "إعلان \"تم التمييز بن&جمة\" في بداية الرس�
 msgctxt "ui_status_media_viewer_dialog_label"
 msgid "Show statuses &in a separate player (opens a new dialog)"
 msgstr "إظهار ال&حالات في مشغل منفصل (يفتح نافذة جديدة)"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
+msgctxt "ui_stay_online_in_background"
+msgid ""
+"Sta&y online even when WinZapp is closed (prevents phone notifications while"
+" WinZapp runs in the background)"
+msgstr ""
+"البقاء متصلًا بالإنترنت حتى &عند إغلاق WinZapp (يمنع إشعارات الهاتف أثناء "
+"تشغيل WinZapp في الخلفية)"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
@@ -21739,6 +23420,7 @@ msgid "WinZapp update"
 msgstr "تحديث WinZapp"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po client/update_on_exit.py
+#: client/update_replace.py
 #, python-brace-format
 msgctxt "update_on_exit_ready"
 msgid ""
@@ -21775,6 +23457,32 @@ msgid ""
 msgstr ""
 "نافذة تحديث مفتوحة بالفعل في حساب WinZapp آخر. أنهِ أو أغلق تلك النافذة "
 "للتحديث."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
+msgctxt "update_ready_action_ask"
+msgid "Ask whether to install it now"
+msgstr "اسألني إن كنت أريد تثبيته الآن"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
+msgctxt "update_ready_action_label"
+msgid "When a WinZapp u&pdate finishes downloading in the background:"
+msgstr "عند انتهاء تنزيل تحديث WinZapp في ال&خلفية:"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
+msgctxt "update_ready_action_notify"
+msgid "Only tell me it is ready, and I install it from the Help menu"
+msgstr "أخبرني فقط أنه جاهز، وسأثبّته من قائمة المساعدة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "update_ready_notify"
+msgid ""
+"WinZapp update {version} has been downloaded. Install it whenever you want "
+"from {menu} > {option}."
+msgstr "تم تنزيل تحديث WinZapp {version}. ثبّته متى شئت من {menu} > {option}."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po client/updater.py
 #, python-brace-format
@@ -22201,6 +23909,11 @@ msgid ""
 "Voice recording is unavailable on this Python install (audio library not "
 "found)."
 msgstr "التسجيل الصوتي غير متاح في هذا تثبيت بايثون (مكتبة الصوت غير موجودة)."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "voice_translate_transcribing"
+msgid "Transcribing voice message before translating..."
+msgstr "جارٍ تفريغ الرسالة الصوتية قبل الترجمة..."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/whatsapp_privacy_panel.py
@@ -22675,6 +24388,24 @@ msgctxt "wa_settings_tab_profile"
 msgid "&Profile"
 msgstr "ال&ملف الشخصي"
 
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/conversation_panel/chat_menu.py
+msgctxt "watch_contact"
+msgid "Announce this contact’s online status"
+msgstr "إعلان تغيّر حالة اتصال جهة الاتصال هذه"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "watch_contact_offline"
+msgid "{name} is offline"
+msgstr "{name} غير متصل الآن"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#, python-brace-format
+msgctxt "watch_contact_online"
+msgid "{name} is online"
+msgstr "{name} متصل الآن"
+
 #: translations/en-US/LC_MESSAGES/winzapp.po client/main.py
 #: client/ui/dialogs/connect.py
 msgctxt "websocket_failed_reconnect"
@@ -22974,6 +24705,11 @@ msgid "Fix spelling and punctuation, keeping my words"
 msgstr "صحح الإملاء وعلامات الترقيم مع الحفاظ على كلماتي"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "writing_action_custom"
+msgid "Use my own instruction"
+msgstr "استخدام تعليماتي الخاصة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "writing_action_encouraging"
 msgid "Make it more encouraging"
 msgstr "اجعلها أكثر تشجيعًا"
@@ -22993,6 +24729,11 @@ msgstr "اجعلها أكثر احترافية"
 msgctxt "writing_action_rephrase"
 msgid "Say it another way"
 msgstr "قلها بطريقة أخرى"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "writing_action_reply"
+msgid "Suggest a reply draft"
+msgstr "اقتراح مسودة رد"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/ai_writing_dialog.py
@@ -23015,6 +24756,11 @@ msgstr ""
 msgctxt "writing_menu"
 msgid "Writing help"
 msgstr "مساعدة الكتابة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+msgctxt "writing_quick_menu"
+msgid "Quick writing actions"
+msgstr "إجراءات الكتابة السريعة"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 msgctxt "writing_replace"
@@ -23051,6 +24797,17 @@ msgstr "&نعم"
 msgctxt "yesterday_at"
 msgid "Yesterday at {time}"
 msgstr "أمس في {time}"
+
+#~ msgctxt "calls_neural_noise_model_missing"
+#~ msgid ""
+#~ "The neural noise reduction model has not been downloaded yet, so calls use "
+#~ "the standard noise reduction until you download it. To get it, open "
+#~ "Settings, Audio, \"Noise reducer settings...\" and choose \"Download noise "
+#~ "reduction model\"."
+#~ msgstr ""
+#~ "لم يتم تنزيل نموذج تقليل الضوضاء العصبي بعد، لذلك تستخدم المكالمات تقليل "
+#~ "الضوضاء العادي إلى أن تنزّله. لتنزيله، افتح الإعدادات ثم الصوت ثم \"إعدادات "
+#~ "مخفض الضوضاء...\" واختر \"تنزيل نموذج تقليل الضوضاء\"."
 
 #~ msgctxt "pinned_messages_choose"
 #~ msgid "Select a pinned message and press Enter to go to it in the history."

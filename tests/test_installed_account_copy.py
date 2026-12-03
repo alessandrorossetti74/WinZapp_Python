@@ -211,3 +211,28 @@ def test_adopt_keeps_the_id_and_refuses_a_duplicate(tmp_path):
         registry.adopt(ACCOUNT, "again")
     with pytest.raises(ValueError):
         registry.adopt("../escape", "x")
+
+
+def test_the_offer_warns_in_every_locale_that_the_histories_diverge():
+    """Issue #984: messages exchanged in one copy never reach the other."""
+    import glob
+    paths = glob.glob(os.path.join(os.path.dirname(__file__), "..", "translations",
+                                   "*", "LC_MESSAGES", "winzapp.po"))
+    assert len(paths) >= 10
+    for path in paths:
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        entry = text.split('msgctxt "portable_use_installed_account"', 1)[1].split("\n\n", 1)[0]
+        assert "Messages sent or received in one copy do not appear in the other by themselves" in entry, path
+
+
+def test_a_copied_account_starts_with_autostart_off(tmp_path):
+    """Issue #1023: the Run value is shared, so the copy must not take it over."""
+    install = make_install(tmp_path / "install")
+    settings = install / "data" / "accounts" / ACCOUNT / "settings.json"
+    settings.write_text(json.dumps({"general": {"autostart": True, "language": "pt-BR"}}))
+    data_root = tmp_path / "portable" / "data"
+    copy.copy_accounts(str(install), str(data_root), [{"id": ACCOUNT, "name": "T", "order": 1}])
+    copied = json.loads((data_root / "accounts" / ACCOUNT / "settings.json").read_text())
+    assert copied["general"] == {"autostart": False, "language": "pt-BR"}
+    assert json.loads(settings.read_text())["general"]["autostart"] is True, "the installation is only read"

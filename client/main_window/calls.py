@@ -14,6 +14,7 @@ from main_window.typing_feedback import stop_typing_for_capture
 from ui.conversation_panel.call_capabilities import refresh_call_controls
 from main_window.call_desktop_audio import call_desktop_share_settings, stop_call_desktop_audio
 from main_window.call_translation import stop_call_translation
+from main_window.call_captions import stop_call_captions
 from urllib.parse import quote as _url_quote
 from core.call_logic import (
     active_call_label_key,
@@ -159,7 +160,8 @@ class CallsMixin:
                 continue
             if (getattr(panel, "_is_recording", False)
                     or getattr(panel, "_recording_starting", False)
-                    or getattr(panel, "_recording_system_audio", False)):
+                    or getattr(panel, "_recording_system_audio", False)
+                    or getattr(panel, "_dictation_listening", False)):
                 return True
         return False
 
@@ -392,6 +394,7 @@ class CallsMixin:
         exclusive_output = bool(audio_settings.get("exclusive_output", False))
         echo_cancellation = bool(audio_settings.get("echo_cancellation", True))
         noise_suppression = bool(audio_settings.get("noise_suppression", False))
+        neural_noise_suppression = bool(audio_settings.get("neural_noise_suppression", False))
         session_name = str(getattr(ws, "instance_name", "") or self.token).split(":", 1)[0]
         transport = None
         if bool(getattr(self, "_uses_neonize", lambda: False)()):
@@ -413,6 +416,7 @@ class CallsMixin:
                 exclusive_output=exclusive_output,
                 echo_cancellation=echo_cancellation,
                 noise_suppression=noise_suppression,
+                neural_noise_suppression=neural_noise_suppression,
                 neonize_audio=bool(getattr(self, "_uses_neonize", lambda: False)()),
             ),
             transport=transport,
@@ -576,6 +580,8 @@ class CallsMixin:
                 unfollow()
         if stop_call_translation(self) and keep_call:
             wx.CallAfter(self.output, self.i18n.t("call_translation_stopped"))
+        if not keep_call:
+            stop_call_captions(self)
         stop_call_desktop_audio(self)
         session = getattr(self, "_call_audio_session", None)
         if session is None:
@@ -1401,7 +1407,7 @@ class CallsMixin:
         """
         import sounddevice as sd
         from core.call_video import list_camera_devices
-        from ui.call_audio_options import confirm_exclusive_output
+        from ui.call_audio_options import confirm_exclusive_output, offer_neural_noise_model_download
         if parent is None:
             call_window = getattr(self, "voice_call_window", None)
             parent = call_window if (call_window is not None and call_window.IsShown()) else self
@@ -1431,10 +1437,14 @@ class CallsMixin:
             except Exception:
                 output_names = []
             input_names = [name for _, name in enumerate_input_devices()]
+            # The device the call is ON (a quick switch's override included),
+            # not the saved one: with the saved one shown, choosing it again
+            # was "no change", the override stayed and the call kept sending
+            # from the old microphone.
             input_combo = add_combo("voice_call_recording_devices",
-                                    input_names, audio_cfg.get("input_device_name", ""))
+                                    input_names, self.call_audio_device("input"))
             output_combo = add_combo("voice_call_playback_devices",
-                                     output_names, audio_cfg.get("output_device_name", ""))
+                                     output_names, self.call_audio_device("output"))
             # Native checkboxes, one per option, so each is announced by its
             # own label. Two exclusive boxes, not one: holding the MICROPHONE
             # exclusively takes a device nothing else is using mid-call, while
@@ -1452,9 +1462,19 @@ class CallsMixin:
             noise_check = wx.CheckBox(
                 dialog, label=self.i18n.t("calls_noise_suppression_label"))
             noise_check.SetValue(bool(audio_cfg.get("noise_suppression", False)))
+            # Its own box, independent of the one above: the plain suppressor
+            # needs no download, this one needs the model. Ticked together, the
+            # neural one does the work (core/call_neural_denoise.py).
+            neural_check = wx.CheckBox(
+                dialog, label=self.i18n.t("calls_neural_noise_suppression_label"))
+            neural_check.SetValue(bool(audio_cfg.get("neural_noise_suppression", False)))
             for check in (exclusive_input_check, exclusive_output_check, echo_check,
-                          noise_check):
+                          noise_check, neural_check):
                 root.Add(check, 0, wx.ALL, 8)
+            neural_check.Bind(
+                wx.EVT_CHECKBOX,
+                lambda evt: offer_neural_noise_model_download(dialog, self, evt),
+            )
             exclusive_output_check.Bind(
                 wx.EVT_CHECKBOX,
                 lambda evt: confirm_exclusive_output(
@@ -1487,12 +1507,18 @@ class CallsMixin:
 
         def apply(_evt=None):
             if include_audio:
-                audio_cfg["input_device_name"] = "" if input_combo.GetStringSelection() == default_name else input_combo.GetStringSelection()
-                audio_cfg["output_device_name"] = "" if output_combo.GetStringSelection() == default_name else output_combo.GetStringSelection()
+                # Only a box the user moved is a device choice: the boxes show
+                # what the call is on, which may be a session override that
+                # must not be saved over the saved device.
+                if input_combo.GetSelection() != shown_devices["input"]:
+                    audio_cfg["input_device_name"] = "" if input_combo.GetStringSelection() == default_name else input_combo.GetStringSelection()
+                if output_combo.GetSelection() != shown_devices["output"]:
+                    audio_cfg["output_device_name"] = "" if output_combo.GetStringSelection() == default_name else output_combo.GetStringSelection()
                 audio_cfg["exclusive_input"] = exclusive_input_check.GetValue()
                 audio_cfg["exclusive_output"] = exclusive_output_check.GetValue()
                 audio_cfg["echo_cancellation"] = echo_check.GetValue()
                 audio_cfg["noise_suppression"] = noise_check.GetValue()
+                audio_cfg["neural_noise_suppression"] = neural_check.GetValue()
                 # A device chosen here ends a quick switch's override of that
                 # call device (main_window/quick_audio_devices.py).
                 changed = tuple(kind for kind, combo in (("input", input_combo),
@@ -1506,7 +1532,10 @@ class CallsMixin:
                 video_cfg["camera_name"] = "" if camera_combo.GetStringSelection() == default_name else camera_combo.GetStringSelection()
             self.save_settings()
             if include_audio and getattr(self, "_call_audio_session", None) is not None:
-                self._restart_active_voice_call_audio()
+                # PortAudio lists the devices once; "Default" meant the default
+                # of that moment, so a microphone made default in Windows
+                # since then was never reached. Read the list again.
+                self._restart_active_voice_call_audio(refresh_device_list=True)
             if (
                 include_camera
                 and getattr(self, "_call_camera_capture", None) is not None
@@ -1865,6 +1894,9 @@ class CallsMixin:
         sync_translation = getattr(self, "_sync_live_translation_button", None)
         if sync_translation is not None:
             sync_translation(active)
+        sync_captions = getattr(self, "_sync_call_captions_button", None)
+        if sync_captions is not None:
+            sync_captions(active)
         participants_button = getattr(self, "voice_call_window_participants_button", None)
         if participants_button is not None:
             # show_call_participants() refuses a locked chat, so the button

@@ -26,6 +26,7 @@
         "alpha_updates_enabled": false,
         "background_update_downloads": false,
         "update_on_exit": false,
+        "update_ready_action": "ask",
         "wpp_all_updates": false,
         "noise_reduction_enabled": false,
         "voice_nr_engine": "neural",
@@ -68,7 +69,8 @@
         "alerts_enabled": true,
         "popup_enabled": true,
         "announce_participant_joined": true,
-        "announce_participant_left": true
+        "announce_participant_left": true,
+        "captions_speak": false
     },
     "profile_backup": {
         "snapshots_disabled": false,
@@ -95,6 +97,7 @@
         "read_on_arrival_when_focused": false,
         "away_enabled": true,
         "away_minutes": 2,
+        "stay_online_in_background": false,
         "page_up_down_step": 15,
         "self_reference_mode": "eu",
         "self_reference_custom_word": "",
@@ -106,6 +109,9 @@
         "keep_pinned_chat_order": false,
         "show_channels_in_chat_list": false,
         "message_draft_mode": "per_conversation",
+        "message_reading_profile": "default",
+        "font_scale_percent": 100,
+        "persist_message_drafts": true,
         "preserve_typed_text_as_attachment_caption": true,
         "bulk_action_shortcuts": true,
         "confirm_mark_all_read": true,
@@ -125,6 +131,7 @@
         "enter_transcribes_statuses": false,
         "auto_play_voice_in_sequence": true,
         "auto_focus_next_audio": true,
+        "pause_voice_on_record": true,
         "selected_announcement_position": "end",
         "unread_count_position": "after",
         "show_yesterday_label": true,
@@ -157,7 +164,8 @@
         "exclusive_input": false,
         "exclusive_output": false,
         "echo_cancellation": true,
-        "noise_suppression": false
+        "noise_suppression": false,
+        "neural_noise_suppression": false
     },
     "call_video_devices": {
         "camera_name": ""

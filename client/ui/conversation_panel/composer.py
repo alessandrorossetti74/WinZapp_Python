@@ -149,7 +149,9 @@ class ComposerMixin:
         if checker is not None and self._spell_check_enabled():
             result = checker.suggestions_at(text, _value_index(text, position))
         writing_offered = self._writing_help_offered(text)
-        if result is None and not writing_offered:
+        quick_writing = self._writing_quick_actions(text) if hasattr(self, "_writing_quick_actions") else ()
+        dictation_offered = self._dictation_menu_offered() if hasattr(self, "_dictation_menu_offered") else False
+        if result is None and not writing_offered and not quick_writing and not dictation_offered:
             event.Skip()
             return
         t = self.main_window.i18n.t
@@ -164,9 +166,23 @@ class ComposerMixin:
                 suggestion_ids[int(item_id)] = suggestion
             menu.AppendSubMenu(suggestions_menu, t("spell_orthography"))
             menu.AppendSeparator()
+        if dictation_offered:
+            dictate_item = menu.Append(wx.ID_ANY, self._dictation_menu_label())
+            menu.Bind(wx.EVT_MENU, lambda e: self._on_dictation_shortcut(), dictate_item)
+        if quick_writing:
+            quick_menu = wx.Menu()
+            for action, label_key in quick_writing:
+                quick_item = quick_menu.Append(wx.ID_ANY, t(label_key))
+                menu.Bind(
+                    wx.EVT_MENU,
+                    lambda e, a=action: self._on_writing_help(initial_action=a, auto_run=True),
+                    quick_item,
+                )
+            menu.AppendSubMenu(quick_menu, t("writing_quick_menu"))
         if writing_offered:
             writing_item = menu.Append(wx.ID_ANY, self._writing_menu_label())
             menu.Bind(wx.EVT_MENU, lambda e: self._on_writing_help(), writing_item)
+        if dictation_offered or quick_writing or writing_offered:
             menu.AppendSeparator()
         # Keep the standard edit commands next to the suggestions. The labels
         # come from the locale files: wx stock labels would be English, as the
@@ -243,6 +259,12 @@ class ComposerMixin:
                 self._record_voice_system_btn.Show()
         if restoring:
             return
+        # Typed (or cleared by a send): keep the persisted draft current
+        # (draft_persistence.py); without this nothing is saved until the
+        # conversation is left.
+        note_draft = getattr(self, "_note_draft_changed", None)
+        if callable(note_draft):
+            note_draft(msg)
         # Sync typing status with WPPConnect (only on state transitions)
         if self.conversation is not None:
             jid = self.conversation.get("remoteJid", "")

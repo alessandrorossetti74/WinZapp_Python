@@ -9,13 +9,14 @@ import logging
 import threading
 import time
 import wx
-from core import channel_invites
+from core import bind_census, channel_invites, ui_census, ui_latency
 from core.chat_row_text import name_with_unread, unread_position
 from core.conversation_view import ARCHIVED
 from core.listed_chats import channels_listed, is_listed_chat
 from core.unsaved_contact_marker import marked_chat_name
 from core.pinned_chat_order import canonical_pin_jid, keep_pinned_order, pinned_chat_ranks
 from core.view_once import VIEW_ONCE_UNAVAILABLE_TYPE
+from core.sticker_sound import label_key
 from core.commerce import (
     ORDER_MESSAGE_TYPE, ORDER_UPDATE_MESSAGE_TYPE, PRODUCT_MESSAGE_TYPE,
     message_label as commerce_message_label,
@@ -35,6 +36,7 @@ from core.utils import (
     looks_like_binary_blob,
     normalize_for_search,
     video_label,
+    video_seconds,
     plan_row_updates,
 )
 from core.locale_format import (
@@ -619,11 +621,21 @@ class ChatListMixin:
                     logging.warning(
                         "[ui-watchdog] UI thread responsive again after %.1fs.",
                         time.monotonic() - t0)
+                else:
+                    # Answered inside the stall threshold, but maybe late
+                    # enough for a screen reader to speak late (#992).
+                    ui_latency.ping_reporter.record(time.monotonic() - t0)
                 time.sleep(self._UI_WATCHDOG_INTERVAL)
 
         threading.Thread(target=_loop, daemon=True, name="ui-watchdog").start()
         logging.info("[ui-watchdog] started (ping every %.0fs, stall threshold %.0fs).",
                      self._UI_WATCHDOG_INTERVAL, self._UI_WATCHDOG_STALL_SECONDS)
+        # A count of windows and handles every ten minutes (#992): a number
+        # that climbs with the hours names what leaks.
+        bind_census.install(wx)
+        ui_census.start_census(
+            lambda: getattr(self, "_shutting_down", False),
+            wx.CallAfter, wx.GetTopLevelWindows)
 
     # Longer than the 300 ms used for content refreshes: this one only ever
     # repaints *names* that background resolution has just filled in, and a
@@ -1085,7 +1097,7 @@ class ChatListMixin:
                         elif orig_type == "documentMessage":
                             orig_text = i18n.t("document")
                         elif orig_type == "stickerMessage":
-                            orig_text = i18n.t("sticker")
+                            orig_text = i18n.t(label_key(orig_obj.get("stickerMessage")))
                         elif orig_type == "contactMessage":
                             orig_text = i18n.t("notif_contact")
                         elif orig_type == "locationMessage":
@@ -1207,8 +1219,11 @@ class ChatListMixin:
             content = f"{lbl} {dur}".strip()
         elif msg_type == "videoMessage":
             video = msg_obj.get("videoMessage") or {}
-            dur   = _dur(video.get("seconds"))
-            content = f"{video_label(video, i18n)} {dur}"
+            # video_seconds(): a stated 0 means "not stated" (never "0:00"), and a
+            # length WinZapp measured off the file wins, as in the message list.
+            secs = video_seconds(video)
+            content = f"{video_label(video, i18n)} {_dur(secs)}" if secs is not None \
+                else video_label(video, i18n)
         elif msg_type == "imageMessage":
             img     = msg_obj.get("imageMessage") or {}
             caption = (img.get("caption") or "").strip()
@@ -1239,7 +1254,7 @@ class ChatListMixin:
                 parts.append(size_str)
             content = ", ".join(parts)
         elif msg_type == "stickerMessage":
-            content = i18n.t("sticker")
+            content = i18n.t(label_key(msg_obj.get("stickerMessage")))
         elif msg_type == VIEW_ONCE_UNAVAILABLE_TYPE:
             content = i18n.t("view_once_message")
         elif msg_type == "contactMessage":

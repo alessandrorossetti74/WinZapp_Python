@@ -24,6 +24,7 @@ from core.audio_devices import repair_device_name
 from core.call_audio_processing import CallAudioProcessor
 from core.call_audio_resampling import MicrophonePCMEncoder, PerSenderResampler, StreamingMonoResampler
 from core.call_audio_output import render_output
+from core.call_neural_denoise import CallNeuralDenoiser, is_available as neural_noise_available
 from core.call_audio_transport import CallAudioTransport, SocketIOCallAudioTransport
 from core.call_audio_channels import MicrophoneDownmix, log_downmix_side, shared_channel_counts
 from core.call_desktop_audio import CallDesktopAudio, mix_desktop_pcm
@@ -113,6 +114,12 @@ class CallAudioConfig:
     # in the same module as the echo canceller.
     noise_suppression: bool = False
     neonize_audio: bool = False
+    # DPDFNet neural noise reduction on the outgoing microphone
+    # (core/call_neural_denoise.py), after the echo canceller. Independent of
+    # noise_suppression: that one needs no download, this one needs the model.
+    # With both on the neural stage does the work and WebRTC's suppressor stays
+    # off; asked for without the model, WebRTC's suppressor is used instead.
+    neural_noise_suppression: bool = False
 
 
 class CallAudioUnavailable(RuntimeError):
@@ -463,14 +470,30 @@ class CallAudioSession:
         # Built when the microphone opens (_restart_echo_reference), not here:
         # the ringing monitor builds a session too and never captures.
         self._processor: Optional[CallAudioProcessor] = None
+        # The neural stage after the processor; built there too, loaded on the
+        # sender thread's first frame.
+        self._neural_denoiser: Optional[CallNeuralDenoiser] = None
         # (samples, rate) chunks copied out of the output callback; the sender
         # thread resamples them into the processor, so the realtime callback
         # only pays for a copy. Bounded: nobody drains it while ringing.
         self._echo_reference_tap: "deque[tuple[np.ndarray, int]]" = deque(maxlen=64)
         self._reference_resampler = _ReferenceResampler()
+        # Live captions (core/call_captions.py): a copy of the received PCM
+        # for a consumer on its own threads. None unless the user turned the
+        # captions on; set and cleared by plain assignment.
+        self._caption_tap = None
         configure_transport = getattr(self._transport, 'configure', None)
         if callable(configure_transport):
             configure_transport(self.enqueue_remote_audio, self._stream_epoch)
+
+    def set_caption_tap(self, tap) -> None:
+        self._caption_tap = tap
+
+    @property
+    def remote_underruns(self) -> int:
+        """How often the playback reservoir starved: the captions' guard reads
+        it to see whether they made the call worse."""
+        return self._output_buffer.underruns
 
     @property
     def microphone_muted(self) -> bool:
@@ -701,10 +724,23 @@ class CallAudioSession:
         self._echo_reference_tap.clear()
         self._reference_resampler.reset()
         self._processor = None
-        if self._config.echo_cancellation or self._config.noise_suppression:
+        self._neural_denoiser = None
+        config = self._config
+        use_neural = bool(config.neural_noise_suppression) and neural_noise_available()
+        if use_neural:
+            self._neural_denoiser = CallNeuralDenoiser()
+            logging.info("[call_audio] neural noise reduction on after the echo canceller")
+        elif config.neural_noise_suppression:
+            logging.warning("[call_audio] neural noise reduction asked for but the model "
+                            "or onnxruntime is missing; WebRTC's suppressor is used")
+        # The neural stage replaces WebRTC's suppressor; without the model the
+        # option still does something.
+        webrtc_noise = bool(config.noise_suppression or config.neural_noise_suppression) \
+            and not use_neural
+        if config.echo_cancellation or webrtc_noise:
             self._processor = CallAudioProcessor(
-                echo_cancellation=self._config.echo_cancellation,
-                noise_suppression=self._config.noise_suppression,
+                echo_cancellation=config.echo_cancellation,
+                noise_suppression=webrtc_noise,
             )
             logging.info("[call_audio] microphone processing: %s",
                          self._processor.diagnostics())
@@ -785,6 +821,7 @@ class CallAudioSession:
         self._echo_reference_tap.clear()
         self._reference_resampler.reset()
         self._processor = None
+        self._neural_denoiser = None
 
     def enqueue_remote_audio(self, pcm: bytes, sample_rate: int, *, media_epoch=None, timeline=None) -> None:
         epoch = self._media_epoch
@@ -797,6 +834,15 @@ class CallAudioSession:
             sample_rate = int(sample_rate or CALL_SAMPLE_RATE)
         except (TypeError, ValueError):
             sample_rate = CALL_SAMPLE_RATE
+        # The original speech, before a live translation takes it over. The
+        # tap's offer() is one bounded append and never raises or blocks.
+        tap = self._caption_tap
+        if tap is not None:
+            try:
+                tap.offer(pcm, sample_rate)
+            except Exception:
+                # The captions are optional; the call's audio is not.
+                self._caption_tap = None
         directions = self._live_translation
         if directions and directions[0].feed(pcm, sample_rate):
             return
@@ -1323,6 +1369,14 @@ class CallAudioSession:
                         logging.exception("[call_audio] microphone processing failed")
                     if not pcm:
                         continue
+                # After the processor, never before it: the echo canceller needs
+                # the microphone still related to the speaker. Also before the
+                # mute check, so the model's state stays continuous.
+                neural = self._neural_denoiser
+                if neural is not None:
+                    pcm = self._denoise_microphone(neural, pcm)
+                    if not pcm:
+                        continue
 
                 try:
                     if epoch != self._media_epoch:
@@ -1336,6 +1390,8 @@ class CallAudioSession:
                     if processor is not None and self._mic_frames_sent % 250 == 0:
                         logging.info("[call_audio] microphone processing: %s",
                                      processor.diagnostics())
+                    if neural is not None and self._mic_frames_sent % 250 == 0:
+                        self._log_neural_diagnostics(neural)
                     if self._mic_frames_sent == 1 or self._mic_frames_sent % 50 == 0:
                         logging.info(
                             "[call_audio] microphone sent session=%s frames=%s bytes=%s",
@@ -1385,6 +1441,67 @@ class CallAudioSession:
                 break
             processor.push_reference(self._reference_resampler.process(chunk, rate))
         return _pcm16_bytes(processor.process(_pcm16_float32(pcm)))
+
+    def _denoise_microphone(self, neural: CallNeuralDenoiser, pcm: bytes) -> bytes:
+        """Run one microphone chunk through the neural stage.
+
+        Same length in and out (the stage is primed with silence, see
+        core/call_neural_denoise.py). A stage that fails or cannot keep up is
+        dropped for the rest of the call and WebRTC's suppressor takes over:
+        the other person hears a worse filter, never a gap.
+        """
+        try:
+            cleaned = _pcm16_bytes(neural.process(_pcm16_float32(pcm)))
+        except Exception:
+            logging.exception("[call_audio] neural noise reduction failed; falling back")
+            self._fall_back_from_neural()
+            return pcm
+        if neural.too_slow:
+            logging.warning("[call_audio] neural noise reduction cannot keep up (%s); "
+                            "falling back", neural.diagnostics())
+            self._fall_back_from_neural()
+        return cleaned
+
+    @staticmethod
+    def _log_neural_diagnostics(neural: CallNeuralDenoiser) -> None:
+        """The neural stage's state, and its levels at DEBUG only.
+
+        The levels (how much quieter the pauses come out than they went in) are
+        what tells whether the model is helping; they cost a measurement per
+        chunk, so they exist only while Settings > Advanced > Log level is
+        DEBUG and an ordinary user's log never carries them.
+        """
+        logging.info("[call_audio] neural noise reduction: %s", neural.diagnostics())
+        if logging.getLogger().isEnabledFor(logging.DEBUG):
+            levels = neural.levels()
+            if levels:
+                logging.debug("[call_audio] neural noise levels: %s", levels)
+
+    def _fall_back_from_neural(self) -> None:
+        """Drop the neural stage; WebRTC's suppressor replaces it.
+
+        The module cannot switch its suppressor on while running, so the
+        processor is rebuilt with it, and the echo canceller learns the echo
+        path again (a few seconds). Runs on the sender thread, the only one
+        that uses the processor. The raw audio that follows is 60 ms ahead of
+        the cleaned audio before it, so the switch can be heard as one small
+        jump; accepted, once per call. Nothing is rebuilt once the session is
+        stopping, or stop() would be undone with a processor nobody closes.
+        """
+        self._neural_denoiser = None
+        if self._stop_event.is_set():
+            return
+        try:
+            processor = CallAudioProcessor(
+                echo_cancellation=self._config.echo_cancellation,
+                noise_suppression=True,
+            )
+            processor.set_stream_delay_ms(1000 * (
+                self._stream_latency(self._output_stream)
+                + self._stream_latency(self._input_stream)))
+            self._processor = processor
+        except Exception:
+            logging.exception("[call_audio] could not build WebRTC noise suppression")
 
     def _new_output_callback(self, rate):
         owner = object()

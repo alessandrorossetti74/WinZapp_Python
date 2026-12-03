@@ -10,6 +10,7 @@
   <tr><td class="field-name">Ctrl+Shift+D</td><td>Renunță la înregistrare</td></tr>
   <tr><td class="field-name">Ctrl+Shift+H</td><td>Înregistrați microfonul și sunetul computerului</td></tr>
 </table>
+<p>În setările audio, la redare, poți alege dacă începerea unei înregistrări la microfon pune pe pauză mesajul vocal pe care îl asculți. Opțiunea este activată implicit. Poți relua manual redarea din același loc.</p>
 <ul>
   <li><strong>Canalele de înregistrare a mesajelor vocale:</strong> Există un singur buton de înregistrare. În Setări &gt; Audio, "Canalele de înregistrare a mesajelor vocale" oferă "Automat (folosește canalele dispozitivului)" (implicit), "Mono (combină stânga și dreapta)" și "Stereo (dacă este disponibil)". Automat și Stereo păstrează două canale când dispozitivul le acceptă și folosesc mono în caz contrar. Mono calculează media canalelor stâng și drept: alege-l pentru un microfon conectat doar la INPUT 1 sau INPUT 2 al unei interfețe audio. Cu o singură intrare activă, volumul scade după combinare și nu se aplică amplificare automată. În modul Automat, o înregistrare cu un canal complet fără semnal este trimisă mono, din canalul cu sunet. Alegerea se fixează la începutul înregistrării și se aplică și la ascultarea în pauză. Nu afectează apelurile sau înregistrarea microfonului împreună cu sunetul calculatorului. Mesajele vocale stereo sunt redate și pe iPhone.</li>
   <li><strong>Microfon + sunetul calculatorului:</strong> înregistrează într-un singur mesaj vocea ta și ce redă calculatorul (un videoclip, muzică, cititorul de ecran). În timpul înregistrării, două glisoare reglează volumul celorlalte sunete și al NVDA (fără NVDA, al doilea este dezactivat); se aplică doar înregistrării și sunt păstrate pe cont. Înainte de a începe, WinZapp avertizează că tot ce se aude va intra în înregistrare, cu "Nu mai afișați" (opțiunea "Avertizați înainte de înregistrarea sunetului computerului" readuce avertismentul). Dacă WinZapp se blochează o secundă sau două (computer lent sau ocupat), sunetul din acel moment este omis, iar înregistrarea continuă. Înregistrarea este trimisă ca mesaj vocal, în stereo când ambele canale poartă sunet.</li>
@@ -20,6 +21,13 @@
   <li>Dacă biblioteca de tipuri de fișiere a computerului (libmagic) nu se încarcă, Neonize recunoaște tipul chiar din fișier, iar mesajul vocal pleacă normal.</li>
   <li>Mesajele vocale mono sunt înregistrate implicit la 64 kbps, iar cele stereo la 128 kbps. În Setări &gt; Audio, "Rata de biți a mesajelor vocale (kbps)" (mono) și "Rata de biți a mesajelor vocale stereo (kbps)" permit alegerea între 32 și 256 kbps.</li>
 </ul>
+
+<h3>Dictarea în mesaj</h3>
+<table class="field-table">
+  <tr><th>Comandă rapidă</th><th>Acțiune</th></tr>
+  <tr><td class="field-name">Ctrl+Shift+J</td><td>Începe dictarea în câmpul mesajului; apăsați din nou pentru a opri și a insera textul</td></tr>
+</table>
+<p>În câmpul mesajului, apăsați <kbd>Ctrl+Shift+J</kbd> pentru a dicta: sunetul înregistrării vocale anunță că ascultă, vorbiți, iar aceeași tastă oprește. Vorbirea este transcrisă pe acest computer, cu transcrierea locală Whisper pe care ați configurat-o deja (se aplică vocabularul și alegerile de limbă), iar textul intră la poziția cursorului din mesaj; dacă este selectat text, acesta este înlocuit, iar <kbd>Ctrl+Z</kbd> îl readuce. WinZapp citește ce a fost inserat (doar primele cuvinte, când este lung), iar focalizarea rămâne în câmp. Mesajul nu este trimis niciodată de la sine, sunetul nu este salvat și nici trimis nicăieri, iar nimic nu este descărcat: dacă nu există un model pregătit, WinZapp spune motivul. Cât timp ascultă, se aplică și opțiunea care oprește vocea WinZapp în timpul înregistrărilor. Apăsarea tastei în timp ce se deschide sau transcrie anulează dictarea, la fel și părăsirea conversației. Dictarea nu începe în timpul înregistrării unui mesaj vocal sau al unui apel (și spune acest lucru), iar un mesaj vocal nu începe cât timp dictați. O dictare durează până la 5 minute. Puteți schimba tasta în fila Comenzi rapide din Setări.</p>
 
 <h3>Ascultare</h3>
 <ul>

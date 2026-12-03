@@ -6,6 +6,8 @@ ConversationsPanel.__init__/init_UI is available here.
 """
 
 from core.message_translation import message_text
+from core.sticker_sound import sound_as_audio_message
+from core.voice_translation import is_translatable_voice
 from ui.shortcut_bindings import command_key_event, matches
 import base64 as _b64
 import logging
@@ -14,7 +16,7 @@ import threading
 import wx
 from core.group_invitation_link import invitation_code
 from core.polls import POLL_MESSAGE_TYPES
-from core import channel_invites
+from core import channel_invites, ui_latency
 from ui.conversation_panel.media_paths import _SAVEABLE_MESSAGE_TYPES, cached_media_path
 from core.call_log import (
     call_log_is_video,
@@ -74,12 +76,16 @@ def activate_audio_message(panel, msg: dict) -> None:
 
 
 def handle_translation_shortcut(self, event):
-    """The translation chord on a text row; any other row keeps what the
-    chord did before (Shift+Enter opens it like Enter)."""
+    """The translation chord on a text row or a voice message (the menu item
+    shows the chord on both); any other row keeps what the chord did before
+    (Shift+Enter opens it like Enter)."""
     if not matches(self, event, "message_list.translate"):
         return False
     row = self.messages_list.GetFocusedItem()
-    if not 0 <= row < len(self._sorted_messages) or not message_text(self._sorted_messages[row]):
+    if not 0 <= row < len(self._sorted_messages):
+        return False
+    message = self._sorted_messages[row]
+    if not message_text(message) and not is_translatable_voice(message):
         return False
     self._on_translate_message(self._sorted_messages[row])
     return True
@@ -294,6 +300,9 @@ class MessageListMixin:
         if msg_type == "audioMessage":
             activate_audio_message(self, msg)
 
+        elif msg_type == "stickerMessage" and self._play_sticker_sound(msg):
+            return
+
         elif msg_type == "videoMessage" and enter_transcribes(self, msg):
             # The same setting as for voice messages: Enter transcribes the
             # video's sound into its line, and Alt+Shift+N opens or plays it
@@ -353,7 +362,7 @@ class MessageListMixin:
             # deliberately does NOT do this — see _space_toggles_playback().
             contact = msg_obj.get("contactMessage") or {}
             jid = self._jid_from_vcard(contact.get("vcard", ""))
-            self._on_contact_converse(None, jid=jid)
+            self._on_contact_converse(None, jid=jid, msg=msg)
 
     def _enter_transcribes_voice(self) -> bool:
         """See enter_transcribes_voice()."""
@@ -389,6 +398,15 @@ class MessageListMixin:
             audio_ext=".ogg",
         )
 
+    def _play_sticker_sound(self, msg: dict) -> bool:
+        """Play/pause the sound of a sticker with sound like a voice message
+        (the same player, speed and download); False for a sticker without one."""
+        audio_row = sound_as_audio_message(msg)
+        if not audio_row:
+            return False
+        self._toggle_audio_message_playback(audio_row)
+        return True
+
     def _space_toggles_playback(self, msg: dict) -> bool:
         """Play/pause *msg* if plain Space can, and return whether it did.
 
@@ -408,6 +426,8 @@ class MessageListMixin:
         if msg_type == "audioMessage":
             activate_audio_message(self, msg)
             return True
+        if msg_type == "stickerMessage":
+            return self._play_sticker_sound(msg)
         if msg_type in ("videoMessage", "documentMessage") and enter_transcribes(self, msg):
             # Transcribing puts no window on screen, so Space may do it on a
             # file too; opening one stays Enter's (Alt+Shift+N's) alone.
@@ -432,6 +452,12 @@ class MessageListMixin:
         if self._is_separator(m):
             return ""
         return m.get("key", {}).get("id", "")
+
+    def _on_message_focused_timed(self, event):
+        """EVT_LIST_ITEM_FOCUSED: the handler below, timed (core/ui_latency.py)
+        so a slow focus move shows up in the log (#992)."""
+        with ui_latency.timed_handler("message focus"):
+            self._on_message_focused(event)
 
     def _on_message_focused(self, event):
         # A row a voice-note sequence parked only because it had focus is owed
